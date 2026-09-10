@@ -28,19 +28,21 @@ This project follows a standard R Data Science project structure:
 ├── .gitignore
 ├── World-Happiness-Report.Rproj      # RStudio Project File
 ├── README.md                         # Project documentation
-├── analysis/
-│   └── ICS_Rahul_Proj_1.Rmd          # Main RMarkdown analysis notebook
+├── Rmd/
+│   └── ICS_Rahul_Proj_1.Rmd          # RMarkdown analysis script
 ├── data/
-│   └── raw/
-│       └── Happiness.csv             # Raw dataset
-├── R/
+│   ├── raw_data/                     # Raw dataset
+│   ├── processed_data/
+│   └── metadata/
+├── scripts/
 │   └── Proj_ICS_1.R                  # R scripts and helper functions
 ├── references/                       # Background literature and articles
 │   ├── Ch2+Appendix.pdf
 │   ├── WHR+24_Ch0-1.pdf
 │   ├── WHR19_Ch2A_Appendix1.pdf
 │   └── references.bib
-└── reports/                          # Generated reports and visualizations
+├── manuscript/                           # LaTeX source code and final paper
+└── output/                          # Generated reports and visualizations
     ├── Report_Project_1_Descriptive_Statistical_Analysis_corrected.pdf
     ├── project_1_eng.pdf             # Original project instructions
     └── figures/                      # Exported plots (scatter, boxplots, line charts)
@@ -68,7 +70,7 @@ This project follows a standard R Data Science project structure:
     install.packages(c("dplyr", "ggplot2", "corrplot", "knitr"))
     ```
 
-4.  Open `analysis/ICS_Rahul_Proj_1.Rmd`.
+4.  Open `Rmd/ICS_Rahul_Proj_1.Rmd`.
 
 5.  Click the **Knit** button in RStudio to run the code and generate the final output report (HTML or PDF).
 

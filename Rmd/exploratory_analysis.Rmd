@@ -19,10 +19,10 @@ library(dplyr)
 library(corrplot)
 library(ggplot2)
 
-data_set_original <- read.csv2(file = "../data/raw/Happiness.csv", header = TRUE)
+data_set_original <- read.csv2(file = "../data/raw_data/Happiness.csv", header = TRUE)
 
 # Loading data set and filter
-data_set <- read.csv2(file = "../data/raw/Happiness.csv", header = TRUE)
+data_set <- read.csv2(file = "../data/raw_data/Happiness.csv", header = TRUE)
 names(data_set)[c(4,7,18)] <- c("Log.GDP", "Life.Freedom", "avg.gini")
 data_set <- data_set[,c("Country.name", "Year", "Life.Ladder", "Log.GDP",
                         "Life.Freedom", "GINI.index..World.Bank.estimate.",
