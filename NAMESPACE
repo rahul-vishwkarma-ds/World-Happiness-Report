@@ -1,0 +1,4 @@
+exportPattern("^[a-z]")
+S3method("$<-", settings)
+S3method("[[<-", settings)
+importFrom(ggplot2, .data)
