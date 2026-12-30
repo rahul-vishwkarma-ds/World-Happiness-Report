@@ -1,0 +1,18 @@
+# No test decides here. The data describe almost all countries of the world, not a random sample of them, and correlations
+# between countries do not show causes. The intervals say how exact a correlation of this many countries is.
+# The results of all three runs were known when this plan was written: the course project is from 2024, and the other
+# numbers were tried while the new version was designed.
+statement: >-
+  In happier countries, people are richer, live longer in good health, have more support and more freedom.
+runs:
+  # main result: latest values from 2015 to 2018
+  r01_three_years:
+    {max_age: 3, same_year: false, complete: false, level: 0.95,
+     factors: [gdp, support, health, freedom, generosity, corruption, positive, negative]}
+  # check: latest values of any year, so that all 165 countries are in
+  r02_all_countries:
+    {max_age: any, same_year: false, complete: false, level: 0.95,
+     factors: [gdp, support, health, freedom, generosity, corruption, positive, negative]}
+  # as in the report of 2024: two factors, only from the year of the score, only countries that have both
+  r03_report:
+    {max_age: any, same_year: true, complete: true, level: 0.95, factors: [gdp, freedom]}
