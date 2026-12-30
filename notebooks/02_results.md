@@ -187,7 +187,7 @@ knitr::kable(table, align = "lrrr", row.names = FALSE)
 |Negative feelings            |                        −0.50 (−0.61 to −0.37)|                 −0.48 (−0.59 to −0.35)|                              |
 
 The second column takes the latest value of any year. No correlation changes by more than
-0.02.
+0.03.
 The third gives the two numbers of the first report: it uses a factor only from the year of the score, and only countries that have both factors.
 
 ## Germany, China and Hong Kong

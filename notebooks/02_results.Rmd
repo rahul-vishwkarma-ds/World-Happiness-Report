@@ -117,7 +117,7 @@ knitr::kable(table, align = "lrrr", row.names = FALSE)
 ```
 
 The second column takes the latest value of any year. No correlation changes by more than
-`r number(max(abs(main$correlations$estimate - runs$r02_all_countries$correlations$estimate[match(main$correlations$factor, runs$r02_all_countries$correlations$factor)])))`.
+`r all <- runs$r02_all_countries$correlations; change <- main$correlations$estimate - all$estimate[match(main$correlations$factor, all$factor)]; number(ceiling(100 * max(abs(change))) / 100)`.
 The third gives the two numbers of the first report: it uses a factor only from the year of the score, and only countries that have both factors.
 
 ## Germany, China and Hong Kong
