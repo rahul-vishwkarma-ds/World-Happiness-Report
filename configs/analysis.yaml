@@ -1,7 +1,7 @@
 # The analysis. Read by read_settings("analysis"). The defaults are the main result.
 
-max_age: 3          # latest value of a country at most this many years older than 2018, the last year; any: no limit
-same_year: false    # true: factors only from the year of the score; false: every factor has its own latest value
+max_age: 3          # the latest value may be this many years older than 2018, the last year; any: no limit
+same_year: false    # true: factors only from the year of the score; false: each factor has its own latest value
 factors: [gdp, support, health, freedom, generosity, corruption, positive, negative]
 complete: false     # true: only countries with a value for all chosen factors
 level: 0.95         # of the confidence intervals

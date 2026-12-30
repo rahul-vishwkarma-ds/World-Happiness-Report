@@ -21,7 +21,7 @@ project_root <- function() {
       return(folder)
     }
     if (dirname(folder) == folder) {
-      stop("start R inside the project folder: no DESCRIPTION of happinessfactors found above ", getwd(), call. = FALSE)
+      stop("start R inside the project folder: no DESCRIPTION of happinessfactors above ", getwd(), call. = FALSE)
     }
     folder <- dirname(folder)
   }
