@@ -15,3 +15,13 @@ interval <- function(rows, digits = 2) {
   paste0(number(rows$estimate, digits), " (", number(rows$low, digits), " to ",
          number(rows$high, digits), ")")
 }
+
+#' Values of one factor in units that are easy to read: the GDP as money, healthy life in years, shares in percent.
+with_unit <- function(x, factor) {
+  text <- switch(factor,
+    gdp = paste(formatC(round(exp(x), -2), format = "d", big.mark = ","), "dollars"),
+    health = paste(number(x, 0), "years"),
+    generosity = number(x),
+    paste(number(100 * x, 0), "%"))
+  ifelse(is.na(x), "no data", text)
+}
