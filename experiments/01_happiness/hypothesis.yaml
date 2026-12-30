@@ -1,4 +1,4 @@
-# No test decides here. The data describe almost all countries of the world, not a random sample of them, and correlations
+# No test decides here. The data describe most countries of the world, not a random sample of them, and correlations
 # between countries do not show causes. The intervals say how exact a correlation of this many countries is.
 # The results of all three runs were known when this plan was written: the course project is from 2024, and the other
 # numbers were tried while the new version was designed.

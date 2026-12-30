@@ -37,7 +37,9 @@ run_plan <- function(plan, out = plan$folder, dry_run = FALSE) {
   folders <- file.path(out, names(plan$runs))
   finished <- is_finished(folders)
   for (i in which(finished)) check_run(folders[i], plan$runs[[i]])
+  main <- plan$runs[[1]]                                            # the summary belongs to the first run
   summary_file <- file.path(out, "data_summary.json")
+  if (file.exists(summary_file)) check_summary(summary_file, main)
   if (all(finished) && file.exists(summary_file)) {
     message("nothing to do: every run is finished")
     return(invisible(folders))
@@ -47,7 +49,10 @@ run_plan <- function(plan, out = plan$folder, dry_run = FALSE) {
     return(invisible(folders))
   }
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
-  write_json(data_summary(load_data()), summary_file)
+  if (!file.exists(summary_file)) {
+    record <- list(settings = unclass(main), data = data_files())
+    write_json(c(record, data_summary(load_data(), main)), summary_file)
+  }
   for (i in which(!finished)) {
     metrics <- run_analysis(folders[i], plan$runs[[i]])
     message(names(plan$runs)[i], ": ", describe(metrics))
@@ -83,16 +88,26 @@ read_run <- function(folder) {
 #' Stop if a finished run has other settings than expected, or was made from other data files.
 check_run <- function(folder, settings) {
   run <- read_run(folder)
+  check_record(basename(folder), run$settings, run$info$data, settings)
+}
+
+#' The same for data_summary.json.
+check_summary <- function(file, settings) {
+  summary <- read_json(file)
+  check_record(basename(file), summary$settings, summary$data, settings)
+}
+
+check_record <- function(name, used, data, settings) {
   for (key in names(settings)) {
-    if (!identical(run$settings[[key]], settings[[key]])) {
-      stop(basename(folder), " was made with other settings: ", key, " is ", toString(run$settings[[key]]),
-           ", but the plan has ", toString(settings[[key]]), ". Use another folder (--out).", call. = FALSE)
+    if (!identical(used[[key]], settings[[key]])) {
+      stop(name, " was made with other settings: ", key, " is ", toString(used[[key]]), ", but the plan has ",
+           toString(settings[[key]]), ". Use another folder (--out).", call. = FALSE)
     }
   }
   current <- data_files()
   for (file in names(current)) {
-    if (!identical(run$info$data[[file]], current[[file]])) {
-      stop(basename(folder), " was made with other data than ", file, ". Use another folder (--out).", call. = FALSE)
+    if (!identical(data[[file]], current[[file]])) {
+      stop(name, " was made with other data than ", file, ". Use another folder (--out).", call. = FALSE)
     }
   }
 }

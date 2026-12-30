@@ -80,6 +80,40 @@ test_that("results from other data stop the plan", {
   expect_error(run_plan(small), "r01_a.*other data.*Happiness.csv")
 })
 
+test_that("the data summary belongs to the first run of the plan and records its settings and data", {
+  small <- small_plan("  r01_a: {max_age: 1, level: 0.8}")
+  suppressMessages(run_plan(small))
+  summary <- read_json(file.path(small$folder, "data_summary.json"))
+  expect_equal(summary$settings, unclass(small$runs$r01_a))
+  expect_named(summary$data, "data/raw/Happiness.csv")
+  expected <- data_summary(load_data(), small$runs$r01_a)
+  expect_equal(summary$gini$correlation, expected$gini$correlation)
+  expect_equal(max(summary$compare$year, na.rm = TRUE) - min(summary$compare$year, na.rm = TRUE), 1)
+})
+
+test_that("a summary with other settings or data stops the plan and is not overwritten", {
+  first <- small_plan("  r01_a: {}")
+  suppressMessages(run_plan(first))
+  file <- file.path(first$folder, "data_summary.json")
+  original <- read_json(file)
+  longer <- first
+  longer$runs$r02_b <- read_settings("analysis", list(max_age = "any"))
+  before <- times(first$folder)
+
+  other <- original
+  other$settings$level <- 0.8
+  write_json(other, file)
+  expect_error(run_plan(longer), "data_summary.json.*level is 0.8, but the plan has 0.95")
+  other <- original
+  other$data[[1]] <- "0"
+  write_json(other, file)
+  expect_error(run_plan(longer), "data_summary.json.*other data")
+
+  write_json(original, file)
+  suppressMessages(run_plan(longer))
+  expect_identical(times(first$folder)[names(before)], before)
+})
+
 test_that("a run that was stopped halfway is repeated", {
   small <- small_plan("  r01_a: {}")
   folder <- file.path(small$folder, "r01_a")

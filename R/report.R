@@ -52,7 +52,7 @@ setup_data <- function(summary, main) {
     c("Rows", paste0(format(summary$rows, big.mark = ","), ": ", summary$countries, " countries, ", summary$years[1], " to ",
                      summary$years[2])),
     c("Total score", "average answer, 0 (worst possible life) to 10 (best possible life)"),
-    c("Factors", "the eight of the assignment"),
+    c("Factors", "eight, see the table below"),
     c("Countries", paste0(main$countries, " with a score from 2015 or later; ", years[["2018"]], " of them from 2018"))
   ))
 }
@@ -77,8 +77,11 @@ factors_table <- function(main, summary) {
     c(short_label(key), with_unit(c(ends$highest, germany$value[germany$measure == key], ends$lowest), key),
       interval(main$correlations[i, ]))
   })
-  note <- paste("Averages of the ten countries with the highest and the ten with the lowest scores. Generosity: above 0 means more",
-                "than expected for a country with this GDP.")
+  used <- range(main$correlations$countries)
+  note <- paste0("Averages of the ten countries with the highest and the ten with the lowest scores; countries without a value are left ",
+                 "out. The GDP is averaged on the logarithmic scale, so that one very rich country does not count too much. Generosity: ",
+                 "above 0 means more than expected for a country with this GDP. Each correlation uses ", used[1], " to ", used[2],
+                 " countries.")
   block_table(c("Factor", "Ten highest", "Germany", "Ten lowest", "Correlation with the score"), rows, note = note)
 }
 
@@ -167,12 +170,13 @@ gini_and_missing <- function(main, summary) {
 changes <- function(metrics, summary) {
   report <- metrics$report$correlations
   list(
-    c("Wrong figure.", "\"Life.Ladder and Log.GDP of India\" showed ants on sandwiches, from the next course project."),
-    c("Missing parts.", paste("Only GDP and freedom were analysed, not all eight factors. The text allowed values that are up to",
+    c("Wrong figures.", paste("\"Life.Ladder and Log.GDP of India\" showed ants on sandwiches, from the next course project; the curve",
+                              "of Finland and Germany was called \"India\".")),
+    c("Missing parts.", paste("Only two of the eight factors were analysed, GDP and freedom. The text allowed values that are up to",
                               "three years old, but the code took any year.")),
     c("Statements without support.",
-      paste("China was called \"far behind\" in freedom, GDP and freedom were read as the quality of Asian food, and shares of",
-            "countries as shares of the world's population.")),
+      paste("China was called \"far behind\" in freedom, GDP and freedom were read as the quality of Asian food and as causes",
+            "of the score, and shares of countries as shares of the world's population.")),
     c("Wrong formula.", "The printed formula was not that of the Gini index of incomes. The values were right."),
     c("The report's correlations are reproduced:",
       paste0(number(report$estimate[1], 3), " (GDP) and ", number(report$estimate[2], 3), " (freedom), ", metrics$report$countries,
@@ -182,7 +186,8 @@ changes <- function(metrics, summary) {
 
 limits <- function() {
   paste("Averages of countries, not of people: India counts as much as Malta. About 1,000 people per country and year, so small",
-        "differences can be chance. The GDP of 2018 is a forecast. The data end in 2018.")
+        "differences can be chance. The GDP of 2018 is a forecast, and the healthy life expectancy after 2016 is extrapolated.",
+        "The data end in 2018.")
 }
 
 sources <- function() {

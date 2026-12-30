@@ -72,9 +72,9 @@ quartiles <- function(x) {
 
 label_of <- function(key) FACTORS$label[match(key, FACTORS$key)]
 
-#' Everything that does not depend on the settings of a run.
-data_summary <- function(data) {
-  settings <- read_settings("analysis")
+#' Descriptions beside the correlations of a run: gaps, Gini index, changes over the years, three countries. The settings
+#' are used for the three countries (latest values) and for the intervals of the Gini index.
+data_summary <- function(data, settings = read_settings("analysis")) {
   missing <- lapply(data[FACTORS$key], function(values) sum(is.na(values)))
   rows <- data$country %in% SERIES_COUNTRIES
   series <- data[rows, c("country", "year", "score", "gdp", "freedom")]

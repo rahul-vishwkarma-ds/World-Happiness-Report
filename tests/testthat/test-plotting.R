@@ -38,6 +38,13 @@ test_that("three countries: a missing value is written, not drawn at zero", {
   missing <- rows[is.na(rows$below), ]
   expect_equal(as.character(missing$label), "Perceived corruption")
   expect_equal(missing$text, "China: no data")
+  layers <- ggplot2::ggplot_build(plot_places(summary$compare))$data
+  points <- layers[[2]]
+  expect_equal(nrow(points), 26)
+  row <- which(levels(rows$label) == "Perceived corruption")
+  expect_setequal(points$colour[points$y == row], c(BLUE, GREEN))
+  expect_equal(layers[[3]]$label, "China: no data")
+  expect_equal(points$x[points$y == 9 & points$colour == BLUE], 100 * 141 / 155)     # Germany, total score
   drawn(plot_places(summary$compare))
 })
 

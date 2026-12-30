@@ -6,7 +6,7 @@
 #     values <- latest_values(data, read_settings("analysis"))       # one row per country, highest score first
 #     values[1, c("country", "score", "year", "gdp", "gdp_year")]    # Finland 7.86 2018 10.64 2018
 
-#' The eight factors that the assignment names: short name, column of the file, label.
+#' The eight factors that may go together with the score: short name, column of the file, label.
 FACTORS <- data.frame(
   key = c("gdp", "support", "health", "freedom", "generosity", "corruption", "positive", "negative"),
   column = c("Log.GDP.per.capita", "Social.support", "Healthy.life.expectancy.at.birth",
