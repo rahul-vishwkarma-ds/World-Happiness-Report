@@ -1,4 +1,14 @@
 {
+  "settings": {
+    "max_age": 3,
+    "same_year": false,
+    "factors": ["gdp", "support", "health", "freedom", "generosity", "corruption", "positive", "negative"],
+    "complete": false,
+    "level": 0.95
+  },
+  "data": {
+    "data/raw/Happiness.csv": "7ceda9f8eb8f18825a7542a5c9f248d2"
+  },
   "rows": 1704,
   "countries": 165,
   "years": [2005, 2018],

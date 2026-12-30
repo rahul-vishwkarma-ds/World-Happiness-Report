@@ -170,7 +170,7 @@ knitr::kable(data.frame(Factor = FACTORS$label, Countries = errors[, 1], `Averag
 |Negative feelings            |       127|                  0.07|                0.03|
 
 For every factor, the country's own old value is typically closer to the truth, so it is used if it is at most three years old. If there is none, the country is left out for
-this factor only, and the number of countries is always shown. (The World Happiness Report goes one step further and estimates corruption for eight countries from another index.)
+this factor only, and notebook 2 shows how many countries are used. (The World Happiness Report goes one step further and estimates corruption for eight countries from another index.)
 
 ## The Gini index of incomes
 
@@ -240,4 +240,5 @@ The file has a second index, calculated from the incomes that people named in th
 - Every country counts the same: India as much as Malta. The numbers are about countries, not about people.
 - About 1,000 answers per country and year: small differences between two countries or two years can be chance.
 - People in different countries may understand the ladder differently.
-- The GDP of 2018 is a forecast, and the healthy life expectancy between the years of the World Health Organization is filled in.
+- The GDP of 2018 is a forecast. The World Health Organization has healthy life expectancies for 2000, 2005, 2010, 2015 and 2016 only; the authors calculated the other
+  years from them, so the values of 2017 and 2018 are extrapolated.

@@ -14,7 +14,7 @@ Course project with Md Jubirul Alam, Rafay Maqsood and Syed Hassan Saqlain Tayya
 | --- | --- |
 | Rows | 1,704: 165 countries, 2005 to 2018 |
 | Total score | average answer, 0 (worst possible life) to 10 (best possible life) |
-| Factors | the eight of the assignment |
+| Factors | eight, see the table below |
 | Countries | 156 with a score from 2015 or later; 136 of them from 2018 |
 
 | Analysis |  |
@@ -37,7 +37,7 @@ Course project with Md Jubirul Alam, Rafay Maqsood and Syed Hassan Saqlain Tayya
 | Perceived corruption | 34 % | 50 % | 71 % | −0.38 (−0.51 to −0.24) |
 | Negative feelings | 19 % | 24 % | 40 % | −0.50 (−0.61 to −0.37) |
 
-Averages of the ten countries with the highest and the ten with the lowest scores. Generosity: above 0 means more than expected for a country with this GDP.
+Averages of the ten countries with the highest and the ten with the lowest scores; countries without a value are left out. The GDP is averaged on the logarithmic scale, so that one very rich country does not count too much. Generosity: above 0 means more than expected for a country with this GDP. Each correlation uses 148 to 155 countries.
 
 ![Correlation of every factor with the total score, with 95 % intervals. Blue: zero is not in the interval.](../figures/correlations.png)
 
@@ -83,11 +83,11 @@ Total score and GDP per person (logarithm) over the years.
 
 ## What changed since the first report
 
-**Wrong figure.** "Life.Ladder and Log.GDP of India" showed ants on sandwiches, from the next course project.
+**Wrong figures.** "Life.Ladder and Log.GDP of India" showed ants on sandwiches, from the next course project; the curve of Finland and Germany was called "India".
 
-**Missing parts.** Only GDP and freedom were analysed, not all eight factors. The text allowed values that are up to three years old, but the code took any year.
+**Missing parts.** Only two of the eight factors were analysed, GDP and freedom. The text allowed values that are up to three years old, but the code took any year.
 
-**Statements without support.** China was called "far behind" in freedom, GDP and freedom were read as the quality of Asian food, and shares of countries as shares of the world's population.
+**Statements without support.** China was called "far behind" in freedom, GDP and freedom were read as the quality of Asian food and as causes of the score, and shares of countries as shares of the world's population.
 
 **Wrong formula.** The printed formula was not that of the Gini index of incomes. The values were right.
 
@@ -95,7 +95,7 @@ Total score and GDP per person (logarithm) over the years.
 
 ## Limits
 
-Averages of countries, not of people: India counts as much as Malta. About 1,000 people per country and year, so small differences can be chance. The GDP of 2018 is a forecast. The data end in 2018.
+Averages of countries, not of people: India counts as much as Malta. About 1,000 people per country and year, so small differences can be chance. The GDP of 2018 is a forecast, and the healthy life expectancy after 2016 is extrapolated. The data end in 2018.
 
 ## Sources
 

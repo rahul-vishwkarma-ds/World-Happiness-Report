@@ -70,11 +70,10 @@ test_that("the sentences of the README have the numbers of the records", {
   highest <- function(measure) latest(measure)$country[which.max(latest(measure)$value)]
   change <- main$correlations$estimate - runs[[1]]$correlations$estimate[match(main$correlations$factor,
                                                                                runs[[1]]$correlations$factor)]
-  scores <- function(countries) paste0(countries, " (", vapply(countries, score_of, ""), ")")
   sentences <- c(
     paste(and_list(main$ranking$country[1:3]), "have the highest scores."),
-    paste0("Highest scores: ", and_list(scores(main$ranking$country[1:3])), "."),
-    paste0("Lowest: ", and_list(scores(rev(main$ranking$country)[1:3])), "."),
+    paste0("Highest scores: ", and_list(with_score(main$ranking, main$ranking$country[1:3])), "."),
+    paste0("Lowest: ", and_list(with_score(main$ranking, rev(main$ranking$country)[1:3])), "."),
     paste0("Germany is number ", germany, " of ", main$countries, " with ", score_of("Germany"), "."),
     paste("only", germany - 1, "countries have a higher score"),
     paste("latest ones from 2015 to 2018, for", main$countries, "countries; each correlation uses the", used[1], "to", used[2]),

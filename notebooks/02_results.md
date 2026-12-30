@@ -70,7 +70,8 @@ knitr::kable(data.frame(Factor = sub(" (logarithm)", "", ends$label, fixed = TRU
 |Positive feelings            |           82 %|          59 %|           71 %|
 |Negative feelings            |           19 %|          40 %|           30 %|
 
-The averages of the GDP are taken from the logarithms, so a single very rich country does not dominate them.
+The GDP is averaged on the logarithmic scale, so that one very rich country does not count too much. Countries without a value are left out: among the ten lowest,
+Syria has no GDP and no generosity.
 
 All countries together: the correlation of every factor with the total score.
 
@@ -95,7 +96,7 @@ ggplot2::ggplot(points[!is.na(points$value), ], ggplot2::aes(x = value, y = scor
 
 ![Every point is a country: its latest total score and its latest value of the factor](figures/02_results_scatter-1.png)
 
-**How sure is this?** The plan has no test that decides, because the data describe almost all countries and not a random sample. The interval shows how
+**How sure is this?** The plan has no test that decides, because the data describe most countries of the world and not a random sample. The interval shows how
 exact a correlation of about 150 countries is. The correlation by ranks (Spearman) is a check that a few unusual countries cannot change much:
 
 
