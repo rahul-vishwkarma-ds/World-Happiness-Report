@@ -17,7 +17,7 @@ changes over the years) is in `data_summary.json`.
 
 - Only branch `restructure`; `main` stays as it is; nothing is pushed.
 - Package versions: Posit Package Manager snapshot 2026-12-29, fixed in `renv.lock` with `"snapshot.dev": true`. No `dplyr`, `tidyverse`, `corrplot`.
-- Conventions of the Ants project: header comment with usage in every file, lines up to 110 characters, plain English.
+- Conventions of the Ants project: header comment with usage in every file, lines up to 120 characters, plain English.
 - Descriptive only: no regression, no p-value as a result, never "makes happy", "leads to" or "because of" for a factor; nothing about food.
 - "Countries", never "people" or "population", for shares. Values with their year if it is not 2018.
 - No matriculation number outside `archive/`. Every number in README and report comes from a committed record.

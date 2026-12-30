@@ -24,7 +24,7 @@ Readers: people who browse the owner's GitHub profile. They should see within a 
 
 - No regression, no prediction, no ranking of our own. Descriptive only.
 - Not: "money makes happy". Correlations between countries do not show causes, and the factors are strongly related to each other
-  (GDP and healthy life expectancy: 0.84).
+  (GDP and healthy life expectancy: 0.85).
 - No statement about food. The data have nothing about it.
 - No portfolio page. Nothing is pushed or merged without the owner's word.
 
