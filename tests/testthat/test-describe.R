@@ -84,3 +84,16 @@ test_that("the place of a country is the share of the other countries with a low
   expect_equal(places$below, c(100, 75, 200 / 3, NA))
   expect_error(compare_countries(table, settings(factors = "gdp"), countries = "Atlantis"), "Atlantis")
 })
+
+test_that("the countries at both ends are compared by their averages", {
+  table <- one_year(score = c(3, 7, 5, 4, 6), gdp = c(1, 5, 2, 3, NA))
+  ends <- compare_ends(latest_values(table, settings(factors = "gdp")), settings(factors = "gdp"), each = 2)
+  expect_equal(ends, data.frame(factor = "gdp", label = "GDP per person (logarithm)", highest = 5, lowest = 2,
+                                all = 2.75))
+  expect_equal(analyze(table, settings(factors = "gdp"))$ends$factor, "gdp")
+})
+
+test_that("the line of a run has no minus zero", {
+  metrics <- list(countries = 9, correlations = data.frame(factor = c("a", "b"), estimate = c(-0.001, -0.5)))
+  expect_equal(describe(metrics), "9 countries; a 0.00, b \u22120.50")
+})

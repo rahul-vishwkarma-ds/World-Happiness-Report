@@ -69,7 +69,7 @@ run_analysis <- function(folder, settings) {
 #' The correlations in one line.
 describe <- function(metrics) {
   paste0(metrics$countries, " countries; ",
-         with(metrics$correlations, paste(factor, formatC(estimate, digits = 2, format = "f"), collapse = ", ")))
+         with(metrics$correlations, paste(factor, number(estimate), collapse = ", ")))
 }
 
 is_finished <- function(folder) file.exists(file.path(folder, "run_info.json"))

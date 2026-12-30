@@ -26,7 +26,7 @@ analyze <- function(data, settings) {
   list(
     countries = nrow(values), score = quartiles(values$score),
     ranking = data.frame(rank = rank(-values$score, ties.method = "min"), values[c("country", "year", "score")]),
-    correlations = correlations, between = correlate_factors(values, settings),
+    correlations = correlations, between = correlate_factors(values, settings), ends = compare_ends(values, settings),
     missing = lapply(values[settings$factors], function(value) I(values$country[is.na(value)]))
   )
 }
@@ -53,6 +53,16 @@ correlate_factors <- function(values, settings) {
     result <- correlate(values[[pair[1]]], values[[pair[2]]], settings$level)
     data.frame(first = pair[1], second = pair[2], result[c("estimate", "countries")])
   }))
+}
+
+#' Averages of every factor for the countries with the highest and the lowest scores, and for all countries.
+compare_ends <- function(values, settings, each = 10) {
+  average <- function(rows) vapply(settings$factors, function(key) mean(rows[[key]], na.rm = TRUE), 0)
+  table <- data.frame(factor = settings$factors, label = label_of(settings$factors),
+                      highest = average(utils::head(values, each)), lowest = average(utils::tail(values, each)),
+                      all = average(values))
+  rownames(table) <- NULL
+  table
 }
 
 quartiles <- function(x) {
