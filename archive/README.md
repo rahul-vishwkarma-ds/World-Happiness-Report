@@ -5,7 +5,7 @@ use the project; the regression tests compare the package with the numbers of th
 
 | File | What it is |
 |---|---|
-| `output/Report_Project_1_Descriptive_Statistical_Analysis_corrected.pdf` | The report that was handed in |
+| `output/Report_Project_1_Descriptive_Statistical_Analysis_corrected.pdf` | The first report; the file is a corrected version of October 2024 |
 | `manuscript/` | Its LaTeX source and figures |
 | `Rmd/exploratory_analysis.Rmd` | The notebook of the report |
 | `R/`, `scripts/`, `output/figures/` | The analysis as a script, with its figures (September 2026) |
