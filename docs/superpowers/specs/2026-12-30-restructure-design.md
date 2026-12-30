@@ -1,6 +1,6 @@
 # Restructure of the World Happiness Report project: design
 
-Date: 2026-12-30. Branch: `restructure`, from `main`. Status: waiting for the owner's approval.
+Date: 2026-12-30. Branch: `restructure`, from `main`. Status: approved by the owner on 2026-12-30, with the deletions listed below.
 
 Items marked **(my call)** were decided by Claude while writing, not by the owner.
 
