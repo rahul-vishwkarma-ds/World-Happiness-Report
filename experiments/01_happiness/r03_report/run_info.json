@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-30T12:27:23",
+  "data": {
+    "data/raw/Happiness.csv": "7ceda9f8eb8f18825a7542a5c9f248d2"
+  },
+  "git": "df11c97",
+  "versions": {
+    "R": "4.3.3",
+    "ggplot2": "4.0.5",
+    "jsonlite": "2.1.0",
+    "yaml": "2.3.12"
+  }
+}
