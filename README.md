@@ -1,123 +1,183 @@
-# Descriptive Data Analysis: World Happiness Report
+# What Do Happy Countries Have in Common?
 
-**Project 1: Goodbye Germany - A selected analysis of the World Happiness Report**
+Course project "Case Studies I", TU Dortmund University, summer term 2024.
+Rahul Vishwkarma, Md Jubirul Alam, Rafay Maqsood and Syed Hassan Saqlain Tayyab.
 
-This repository contains a descriptive statistical analysis of the United Nations World Happiness Report (2005–2018). The project was completed as part of the **Case Studies I** course at **TU Dortmund, Department of Statistics**.
+"Paul" wants to leave Germany. Where are people most satisfied with their lives, and what do these countries have in common? The data of the
+World Happiness Report 2019 give a clear picture. Finland, Denmark and Switzerland have the highest scores. In happier countries, people are
+richer, live longer in good health, and have more support and more freedom. But this does not say what the cause is, and richer countries do
+not always get happier over time.
 
-------------------------------------------------------------------------
+![Correlation of eight factors with the total score, with 95 % intervals](report/figures/correlations.png)
 
-## 📑 Table of Contents
+## Results
 
-- [Project Overview](#-project-overview)
-- [Methodology & Research Questions](#-methodology--research-questions)
-- [Data Provenance & Codebook](#-data-provenance--codebook)
-- [Repository Structure](#-repository-structure)
-- [Prerequisites & Installation](#-prerequisites--installation)
-- [Usage (Reproducing the Analysis)](#-usage-reproducing-the-analysis)
-- [Authors](#-authors)
-- [Acknowledgments](#-acknowledgments)
+| Factor | Ten highest | Germany | Ten lowest | Correlation with the score |
+|---|---|---|---|---|
+| GDP per person | 51,400 dollars | 45,700 dollars | 2,000 dollars | **0.76 (0.69 to 0.82)** |
+| Healthy life expectancy | 73 years | 72 years | 55 years | **0.76 (0.68 to 0.82)** |
+| Social support | 94 % | 92 % | 58 % | **0.73 (0.65 to 0.80)** |
+| Freedom to make life choices | 93 % | 88 % | 64 % | 0.56 (0.44 to 0.66) |
+| Positive feelings | 82 % | 78 % | 59 % | 0.48 (0.35 to 0.59) |
+| Generosity | 0.07 | 0.03 | 0.04 | 0.00 (−0.16 to 0.16) |
+| Perceived corruption | 34 % | 50 % | 71 % | −0.38 (−0.51 to −0.24) |
+| Negative feelings | 19 % | 24 % | 40 % | −0.50 (−0.61 to −0.37) |
 
-------------------------------------------------------------------------
+Ten highest and ten lowest: averages of the countries with the highest and lowest total scores. The score is the average answer to the
+question how good one's own life is, from 0 (worst possible life) to 10 (best possible life). Correlation: 1 or −1 is a perfect linear
+relation, 0 is none; in brackets the 95 % interval. All values are the latest ones from 2015 to 2018, for 156 countries; each correlation
+uses the 148 to 155 countries that have both values. The GDP is averaged on the logarithmic scale, so that one very rich country does not
+count too much. Generosity: above 0 means more than expected for a country with this GDP. [What each factor means](data/raw/README.md).
 
-## 📌 Project Overview
+- **Highest scores:** Finland (7.86), Denmark (7.65) and Switzerland (7.51). **Lowest:** Afghanistan (2.69), South Sudan (2.82, 2017) and
+  Yemen (3.06).
+- **Germany is number 15 of 156 with 7.12.** Paul would have to choose well: only 14 countries have a higher score.
+- **Two factors need care.** Generosity shows no relation, but the authors of the data already took the influence of the GDP out of it. For
+  corruption, a few countries with little corruption make most of the difference
+  ([details](notebooks/02_results.md#what-do-happy-countries-have-in-common)).
+- **The numbers do not show causes.** The factors belong together: rich countries also have a longer healthy life (correlation 0.85) and
+  more support. So the data cannot say which factor matters.
 
-The objective of this project is to analyze the factors influencing happiness and life satisfaction across various countries. The narrative follows a persona ("Paul") attempting to decide where to emigrate based on empirical data rather than intuition.
+![The ten highest and ten lowest total scores, and Germany](report/figures/ranking.png)
 
-By applying robust descriptive statistics and visualizations, this project explores how economic, social, and political metrics correlate with the subjective well-being of a nation's citizens.
+**Richer is not always happier.** India got much richer, but its score fell from 5.35 (2006) to 3.82 (2018). In 45 of 131 countries with at
+least 8 years of data, the correlation between score and GDP over the years is negative
+([details](notebooks/02_results.md#does-a-country-get-happier-when-it-gets-richer)).
 
-------------------------------------------------------------------------
+![Total score and GDP per person in Germany, India and Afghanistan over the years](report/figures/years.png)
 
-## 🎯 Methodology & Research Questions
+**Germany, China and Hong Kong.** The assignment asks about these three. Germany has the highest score. Hong Kong is richer, and people live
+longer in good health there. In freedom to make life choices, the three are close together, and their order changes from year to year.
 
-The analysis is driven by exploratory data analysis (EDA) techniques and correlation studies answering the following core research questions:
+![Place of Germany, China and Hong Kong among all countries, for the score and every factor](report/figures/places.png)
 
-1.  **Total Score:** Which countries have the highest/lowest overall life satisfaction scores in 2018? What macro-factors drive these scores?
-2.  **Wealth Inequality:** What is the global distribution of wealth inequality (Gini index), and how does it correlate with subjective happiness?
-3.  **Data Quality & Missingness:** How do missing values manifest geographically and temporally in the dataset, and what imputation or handling methods are appropriate?
-4.  **Targeted Comparisons:** Comparing Hong Kong, China, and Germany based on freedom metrics and GDP to proxy the environment for high-quality Asian food and business opportunities.
-5.  **Longitudinal Trends:** Investigating the long-term trends of life satisfaction and GDP (2005–2018) for selected nations like Germany, Afghanistan, and India.
+*Place among all countries: 75 means that 75 % of the other countries have a lower value. For corruption and negative feelings, a low place
+is good.*
 
-------------------------------------------------------------------------
+**Equal incomes.** Countries with more equal incomes have higher scores: correlation −0.33 (−0.47 to −0.17), 139 countries. The measure is
+the Gini index, from 0 (everybody has the same) to 1. It goes from 0.211 (Azerbaijan) to 0.626 (Botswana).
 
-## 📊 Data Provenance & Codebook
+**Missing values.** 8 of 156 countries have no recent value for corruption, among them China, because some questions are not asked
+everywhere. A missing value is replaced only by an older value of the same country, at most three years old. An average of the other
+countries would typically be further from the truth ([test](notebooks/01_data.md#missing-values)).
 
-The dataset originates from the **United Nations Sustainable Development Solutions Network**. It combines Gallup World Poll data with macroeconomic indicators.
+**What the data cannot show.** They are averages of countries, not of people. About 1,000 people were asked per country and year, so small
+differences can be chance. The GDP of 2018 is a forecast, and the healthy life expectancy after 2016 is extrapolated. The data end in 2018.
 
-**Citation:** \> Helliwell, J., Layard, R., & Sachs, J. (2018). *World Happiness Report 2018*. New York: Sustainable Development Solutions Network.
+On two pages: [report on this analysis](report/01_happiness/01_happiness_report.pdf)
+([Markdown](report/01_happiness/01_happiness_report.md)). All tables and figures: [`notebooks/01_data.md`](notebooks/01_data.md) and
+[`notebooks/02_results.md`](notebooks/02_results.md).
 
-**Core Variables Analyzed:** - `Life.Ladder`: The subjective life satisfaction score (Cantril Ladder, 0-10). - `Log.GDP.per.capita`: The natural log of Gross Domestic Product per capita (purchasing power parity). - `Life.Freedom`: The national average response to the freedom to make life choices. - `avg.gini`: The Gini index representing national wealth inequality.
+### Changes since the first report
 
-> **Note on Data Access:** The raw datasets are stored in `data/raw_data/`. All derived cleaning steps are fully documented and reproducible via the provided scripts.
+The [first report](archive/output/Report_Project_1_Descriptive_Statistical_Analysis_corrected.pdf) and the original code are in
+[`archive/`](archive/README.md). Its main numbers are reproduced here by tests: the summary of the score, both correlations and the Gini
+index. Eleven things were wrong or missing:
 
-------------------------------------------------------------------------
+1. **One figure showed the wrong data, another had the wrong title.** "Life.Ladder and Log.GDP of India" was a figure of the next course
+   project, about ants on sandwiches. The curve of Finland and Germany was called "India".
+2. **Only two of the eight factors** in the data were analysed: GDP and freedom.
+3. **The text and the code had different rules.** The text allowed values that are up to three years old, the code took any year. Now the
+   rule of the text is the main result, and the version of the code is a check. No correlation changes by more than 0.03.
+4. **The formula of the Gini index was the wrong one** (that of classification trees). The values are not affected.
+5. **Two shares were wrong:** "50 %" of the countries were 75 %, and "more than half have no Gini index" is not true: 139 of 165 have one.
+6. **China was called "far behind" in freedom.** This mixed all years. In the latest year, China has the highest value of the three.
+7. **GDP and freedom were read as the quality of Asian food, and as causes of the score.** The data have nothing about food, and they do not
+   show causes.
+8. **"The average of 16 years"** of the GDP is not in the code, and the data have only 14 years.
+9. **"25 % of the world's population"** were 25 % of the countries.
+10. **"Finland is consistently positive"** was not right: its score fell from 7.67 (2006) to 7.35 (2011) and rose to 7.86 (2018).
+11. **The number of countries was given as 157 and as 151**, the description of the data named the wrong Gini column, and the first README
+    cited the World Happiness Report of 2018 instead of 2019.
 
-## 📂 Repository Structure
+## Method
 
-This project strictly adheres to a standard reproducible scientific computing structure:
+| Step | Choice | Where |
+|---|---|---|
+| Data | 1,704 rows, 165 countries, 2005 to 2018; stops if a country has a year twice or a score is impossible | `R/data.R` |
+| Latest value | every country and factor by itself, at most 3 years older than 2018, as in the World Happiness Report | `R/data.R` |
+| Main result | correlation (Pearson) of the total score with eight factors, with 95 % intervals; by ranks as a check | `R/describe.R` |
+| All countries | the same with the latest value of any year: 165 countries | `experiments/01_happiness/` |
+| First report | GDP and freedom, only from the year of the score: 151 countries | `experiments/01_happiness/` |
+| Over the years | correlation of score and GDP within every country with at least 8 years of data | `R/describe.R` |
 
-``` text
-.
-├── World-Happiness-Report.Rproj      # RStudio Project File
-├── README.md                         # Project documentation
-├── data/
-│   ├── raw_data/                     # Immutable raw datasets
-│   ├── processed_data/               # Cleaned data ready for analysis
-│   └── metadata/                     # Data dictionaries and codebooks
-├── Rmd/
-│   └── ICS_Rahul_Proj_1.Rmd          # Main RMarkdown analysis script
-├── scripts/
-│   └── Proj_ICS_1.R                  # R scripts and helper functions
-├── references/                       # Background literature and methodology papers
-│   ├── Ch2+Appendix.pdf
-│   ├── WHR+24_Ch0-1.pdf
-│   └── references.bib                # Citation bibliography
-├── manuscript/                       # LaTeX source code and final paper
-└── output/                           # Generated results
-    ├── Report_Project_1_Descriptive_Statistical_Analysis_corrected.pdf
-    └── figures/                      # Exported plots (scatter, boxplots, line charts)
+The analysis only describes. There is no regression and no test that decides, because the data describe most countries of the world and not
+a random sample. All results were known when the plan of the runs was written.
+
+## Setup
+
+R 4.3 or newer, with the exact package versions of the results. Start R in the project folder; the first start installs `renv`:
+
+```bash
+Rscript -e 'renv::restore()'
 ```
 
-------------------------------------------------------------------------
+## Use the functions
 
-## 🛠️ Prerequisites & Installation
+```r
+pkgload::load_all()
 
-To run this analysis locally, you will need the following environment:
-
-- **Language:** R (version 4.2.3 or higher recommended)
-- **IDE:** RStudio
-- **Dependencies:** The following R packages must be installed:
-
-``` r
-install.packages(c("dplyr", "ggplot2", "corrplot", "knitr", "rmarkdown"))
+result <- analyze(load_data(), read_settings("analysis"))
+result$ranking        # countries, highest score first
+result$correlations   # eight factors, with intervals
 ```
 
-------------------------------------------------------------------------
+## Reproduce
 
-## 🚀 Usage (Reproducing the Analysis)
+```bash
+# all three runs again, into a new folder (seconds)
+Rscript scripts/run_hypothesis.R experiments/01_happiness --out repeat
 
-This project is designed for full computational reproducibility.
+# one analysis with other settings
+Rscript scripts/analyze.R --name one_year --set max_age=1 --set "factors=[gdp, health]"
 
-1.  **Clone the repository** to your local machine.
-2.  **Open the Project:** Double-click the `World-Happiness-Report.Rproj` file to open RStudio. This ensures your working directory is automatically set to the project root.
-3.  **Execute the Code:** Open `Rmd/ICS_Rahul_Proj_1.Rmd`.
-4.  **Generate the Report:** Click the **Knit** button (or run `rmarkdown::render("Rmd/ICS_Rahul_Proj_1.Rmd")` in the console).
-5.  **View Outputs:** The knitted HTML/PDF report will be generated alongside the script, and all high-resolution figures will be exported to `output/figures/`.
+# figures, notebooks and report from the records of the runs (the PDF needs pdflatex)
+Rscript scripts/make_figures.R
+Rscript scripts/render_notebooks.R
+Rscript scripts/make_report.R
+```
 
-------------------------------------------------------------------------
+`run_hypothesis.R` skips finished runs and stops if existing results were made with other settings or data than the plan. Every run folder
+holds its settings, metrics, figure, git commit and package versions.
 
-## 👨‍💻 Authors
+## Repository
 
-**Rahul Ramesh Vishwkarma** - *Institution:* TU Dortmund University - *Department:* Department of Statistics - *Group:* 17 (Case Studies I) - *Contact:* Please reach out via email for any inquiries regarding this analysis.
+```
+R/                the package happinessfactors
+  config.R          YAML files <-> read-only settings
+  data.R            course file -> checked table; latest value of every country and factor
+  describe.R        ranking, correlations, both ends, missing values, Gini index, changes over the years
+  experiments.R     plan, runs, records
+  plotting.R        all figures
+  format.R          numbers as text
+  report.R          text and tables of the report
+configs/          paths and default settings of the analysis
+scripts/          run_hypothesis.R (all runs), analyze.R (one run), make_figures.R, render_notebooks.R, make_report.R
+experiments/      one folder per plan (hypothesis.yaml), one run folder per analysis
+notebooks/        01 data, 02 results: source (.Rmd) and page (.md)
+tests/            unit tests; regression tests against the first report
+data/raw/         the data and their description
+docs/             the assignment; the guidelines of the department for reports
+report/           one short report per experiment; figures/: the figures of this page and the report
+archive/          the original analysis and report
+```
 
-------------------------------------------------------------------------
+A variant is a change on the command line or in a plan, not a new file: `--set KEY=VALUE`.
 
-## 📜 License & Usage
+## Tests
 
-This project was developed as an academic assignment for the Case Studies I course at TU Dortmund. It is shared here for portfolio and educational purposes. The underlying data belongs to the UN Sustainable Development Solutions Network.
+```bash
+Rscript -e 'testthat::test_local()'
+```
 
-------------------------------------------------------------------------
+The tests take less than a minute. They compare the package with the numbers of the first report, with small tables made by hand, and with
+the functions of R for the same correlations. They also check that the report is made from the records, and that the tables and the main
+sentences of this page have the numbers of the records.
 
-## 🙌 Acknowledgments
+## Credits
 
-- **United Nations Sustainable Development Solutions Network** for providing the World Happiness Report datasets.
-- Course Instructors and TAs of the *Case Studies I* module at TU Dortmund.
+Data: J. F. Helliwell, H. Huang and S. Wang (2019), *Statistical Appendix 1 for Chapter 2 of World Happiness Report 2019*
+([PDF](archive/references/WHR19_Ch2A_Appendix1.pdf)), with the Gallup World Poll, the World Bank and the World Health Organization as
+sources.
+
+Course: Prof. Dr. Paul Bürkner, Dr. Daniel Habermann and Lars Kühmichel, TU Dortmund University. They provided the task and the data.

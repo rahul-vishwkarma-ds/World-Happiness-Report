@@ -1,0 +1,1530 @@
+{
+  "settings": {
+    "max_age": 3,
+    "same_year": false,
+    "factors": ["gdp", "support", "health", "freedom", "generosity", "corruption", "positive", "negative"],
+    "complete": false,
+    "level": 0.95
+  },
+  "data": {
+    "data/raw/Happiness.csv": "7ceda9f8eb8f18825a7542a5c9f248d2"
+  },
+  "rows": 1704,
+  "countries": 165,
+  "years": [2005, 2018],
+  "countries_per_year": {
+    "2005": 27,
+    "2006": 89,
+    "2007": 102,
+    "2008": 110,
+    "2009": 114,
+    "2010": 124,
+    "2011": 146,
+    "2012": 142,
+    "2013": 137,
+    "2014": 145,
+    "2015": 143,
+    "2016": 142,
+    "2017": 147,
+    "2018": 136
+  },
+  "missing_values": {
+    "gdp": 28,
+    "support": 13,
+    "health": 28,
+    "freedom": 29,
+    "generosity": 82,
+    "corruption": 96,
+    "positive": 19,
+    "negative": 13
+  },
+  "gini": {
+    "countries": 139,
+    "mean": 0.388652297374101,
+    "min": 0.211,
+    "q1": 0.326106335,
+    "median": 0.380117647,
+    "q3": 0.4345833335,
+    "max": 0.626,
+    "germany": 0.306222222,
+    "lowest": [
+      {
+        "country": "Azerbaijan",
+        "gini": 0.211
+      },
+      {
+        "country": "Slovenia",
+        "gini": 0.2495
+      },
+      {
+        "country": "Czech Republic",
+        "gini": 0.264166667
+      },
+      {
+        "country": "Ukraine",
+        "gini": 0.265
+      },
+      {
+        "country": "Denmark",
+        "gini": 0.267
+      },
+      {
+        "country": "Slovakia",
+        "gini": 0.26725
+      },
+      {
+        "country": "Norway",
+        "gini": 0.272230769
+      },
+      {
+        "country": "Sweden",
+        "gini": 0.274153846
+      },
+      {
+        "country": "Finland",
+        "gini": 0.275615385
+      },
+      {
+        "country": "Algeria",
+        "gini": 0.276
+      }
+    ],
+    "highest": [
+      {
+        "country": "Botswana",
+        "gini": 0.626
+      },
+      {
+        "country": "South Africa",
+        "gini": 0.624
+      },
+      {
+        "country": "Namibia",
+        "gini": 0.611333333
+      },
+      {
+        "country": "Brazil",
+        "gini": 0.547285714
+      },
+      {
+        "country": "Honduras",
+        "gini": 0.5466875
+      },
+      {
+        "country": "Colombia",
+        "gini": 0.5416
+      },
+      {
+        "country": "Panama",
+        "gini": 0.532647059
+      },
+      {
+        "country": "Lesotho",
+        "gini": 0.529
+      },
+      {
+        "country": "Zambia",
+        "gini": 0.5274
+      },
+      {
+        "country": "Guatemala",
+        "gini": 0.523666667
+      }
+    ],
+    "correlation": {
+      "estimate": -0.325335421956049,
+      "low": -0.466563151812184,
+      "high": -0.167931215047049,
+      "countries": 139,
+      "by_ranks": -0.340034586153742
+    },
+    "survey": {
+      "correlation": {
+        "estimate": -0.398654678029734,
+        "low": -0.5234081718484,
+        "high": -0.257168782327147,
+        "countries": 155,
+        "by_ranks": -0.408549515001128
+      },
+      "with_average": {
+        "estimate": 0.623416222300411,
+        "low": 0.507963154228751,
+        "high": 0.716865478094374,
+        "countries": 135,
+        "by_ranks": 0.658267455377498
+      }
+    }
+  },
+  "within": {
+    "countries": 131,
+    "negative": 45,
+    "median": 0.357199108520855,
+    "by_country": [
+      {
+        "country": "India",
+        "years": 13,
+        "correlation": -0.940311901177427
+      },
+      {
+        "country": "Rwanda",
+        "years": 11,
+        "correlation": -0.839654095854741
+      },
+      {
+        "country": "Turkmenistan",
+        "years": 9,
+        "correlation": -0.724070336120811
+      },
+      {
+        "country": "Iraq",
+        "years": 10,
+        "correlation": -0.658111221349775
+      },
+      {
+        "country": "Canada",
+        "years": 13,
+        "correlation": -0.648180627077757
+      },
+      {
+        "country": "Egypt",
+        "years": 13,
+        "correlation": -0.645805918334529
+      },
+      {
+        "country": "Iran",
+        "years": 11,
+        "correlation": -0.635205362863734
+      },
+      {
+        "country": "United States",
+        "years": 13,
+        "correlation": -0.606899076673469
+      },
+      {
+        "country": "Tanzania",
+        "years": 13,
+        "correlation": -0.593114883887404
+      },
+      {
+        "country": "Belgium",
+        "years": 12,
+        "correlation": -0.514328876964784
+      },
+      {
+        "country": "Botswana",
+        "years": 11,
+        "correlation": -0.494022097369286
+      },
+      {
+        "country": "Australia",
+        "years": 12,
+        "correlation": -0.473362508716175
+      },
+      {
+        "country": "South Africa",
+        "years": 13,
+        "correlation": -0.461149644704363
+      },
+      {
+        "country": "Vietnam",
+        "years": 13,
+        "correlation": -0.447303043927976
+      },
+      {
+        "country": "United Arab Emirates",
+        "years": 11,
+        "correlation": -0.42693726975102
+      },
+      {
+        "country": "Japan",
+        "years": 13,
+        "correlation": -0.417238840455115
+      },
+      {
+        "country": "Bangladesh",
+        "years": 13,
+        "correlation": -0.401940383468195
+      },
+      {
+        "country": "Saudi Arabia",
+        "years": 13,
+        "correlation": -0.401937099965909
+      },
+      {
+        "country": "Malawi",
+        "years": 11,
+        "correlation": -0.397831469253974
+      },
+      {
+        "country": "Mexico",
+        "years": 13,
+        "correlation": -0.374803420775694
+      },
+      {
+        "country": "Mauritania",
+        "years": 12,
+        "correlation": -0.368888949739457
+      },
+      {
+        "country": "Afghanistan",
+        "years": 11,
+        "correlation": -0.352334484281117
+      },
+      {
+        "country": "Panama",
+        "years": 13,
+        "correlation": -0.339385104481173
+      },
+      {
+        "country": "Congo (Brazzaville)",
+        "years": 9,
+        "correlation": -0.337892166294704
+      },
+      {
+        "country": "Tunisia",
+        "years": 10,
+        "correlation": -0.337624772799503
+      },
+      {
+        "country": "Chad",
+        "years": 13,
+        "correlation": -0.3367186518544
+      },
+      {
+        "country": "Haiti",
+        "years": 11,
+        "correlation": -0.320585263734283
+      },
+      {
+        "country": "Albania",
+        "years": 11,
+        "correlation": -0.280584441668286
+      },
+      {
+        "country": "Ireland",
+        "years": 12,
+        "correlation": -0.252835726320948
+      },
+      {
+        "country": "Croatia",
+        "years": 11,
+        "correlation": -0.249035543553552
+      },
+      {
+        "country": "Costa Rica",
+        "years": 13,
+        "correlation": -0.244274422270349
+      },
+      {
+        "country": "Norway",
+        "years": 8,
+        "correlation": -0.190324378095908
+      },
+      {
+        "country": "Lebanon",
+        "years": 13,
+        "correlation": -0.185121587639275
+      },
+      {
+        "country": "Sweden",
+        "years": 13,
+        "correlation": -0.175163809814049
+      },
+      {
+        "country": "Zambia",
+        "years": 12,
+        "correlation": -0.144208571305442
+      },
+      {
+        "country": "Malaysia",
+        "years": 11,
+        "correlation": -0.139203394450857
+      },
+      {
+        "country": "Switzerland",
+        "years": 8,
+        "correlation": -0.120398076872611
+      },
+      {
+        "country": "France",
+        "years": 13,
+        "correlation": -0.100714877464636
+      },
+      {
+        "country": "Liberia",
+        "years": 8,
+        "correlation": -0.0999428940227699
+      },
+      {
+        "country": "Luxembourg",
+        "years": 10,
+        "correlation": -0.0831776210752257
+      },
+      {
+        "country": "Denmark",
+        "years": 13,
+        "correlation": -0.0614363045562158
+      },
+      {
+        "country": "Israel",
+        "years": 13,
+        "correlation": -0.0506239262886778
+      },
+      {
+        "country": "Ghana",
+        "years": 12,
+        "correlation": -0.0490362745255058
+      },
+      {
+        "country": "Uganda",
+        "years": 13,
+        "correlation": -0.0448293999453447
+      },
+      {
+        "country": "Belarus",
+        "years": 13,
+        "correlation": -0.0425448868377095
+      },
+      {
+        "country": "New Zealand",
+        "years": 12,
+        "correlation": 0.00559642356405201
+      },
+      {
+        "country": "Congo (Kinshasa)",
+        "years": 8,
+        "correlation": 0.00853740597144441
+      },
+      {
+        "country": "Singapore",
+        "years": 11,
+        "correlation": 0.0330119201853602
+      },
+      {
+        "country": "Hong Kong",
+        "years": 9,
+        "correlation": 0.0537651675892039
+      },
+      {
+        "country": "United Kingdom",
+        "years": 13,
+        "correlation": 0.0985139989056185
+      },
+      {
+        "country": "Netherlands",
+        "years": 12,
+        "correlation": 0.169991882481473
+      },
+      {
+        "country": "Honduras",
+        "years": 13,
+        "correlation": 0.176177017286967
+      },
+      {
+        "country": "Colombia",
+        "years": 13,
+        "correlation": 0.178296485115837
+      },
+      {
+        "country": "Kuwait",
+        "years": 10,
+        "correlation": 0.180012117020927
+      },
+      {
+        "country": "Sri Lanka",
+        "years": 12,
+        "correlation": 0.19132799819762
+      },
+      {
+        "country": "El Salvador",
+        "years": 13,
+        "correlation": 0.228247865342837
+      },
+      {
+        "country": "Niger",
+        "years": 13,
+        "correlation": 0.239560781467499
+      },
+      {
+        "country": "Indonesia",
+        "years": 13,
+        "correlation": 0.267799255300231
+      },
+      {
+        "country": "Zimbabwe",
+        "years": 13,
+        "correlation": 0.276733727707013
+      },
+      {
+        "country": "Austria",
+        "years": 11,
+        "correlation": 0.300118815807602
+      },
+      {
+        "country": "South Korea",
+        "years": 13,
+        "correlation": 0.310928251876625
+      },
+      {
+        "country": "Pakistan",
+        "years": 13,
+        "correlation": 0.311593707066575
+      },
+      {
+        "country": "Kosovo",
+        "years": 11,
+        "correlation": 0.322082619247888
+      },
+      {
+        "country": "Thailand",
+        "years": 13,
+        "correlation": 0.343328639809967
+      },
+      {
+        "country": "Turkey",
+        "years": 13,
+        "correlation": 0.347114926488289
+      },
+      {
+        "country": "Nepal",
+        "years": 13,
+        "correlation": 0.357199108520855
+      },
+      {
+        "country": "Armenia",
+        "years": 13,
+        "correlation": 0.360013804796151
+      },
+      {
+        "country": "Kenya",
+        "years": 13,
+        "correlation": 0.389826942693807
+      },
+      {
+        "country": "Argentina",
+        "years": 13,
+        "correlation": 0.391289326148108
+      },
+      {
+        "country": "Azerbaijan",
+        "years": 13,
+        "correlation": 0.405624045364882
+      },
+      {
+        "country": "Bolivia",
+        "years": 13,
+        "correlation": 0.409127032194738
+      },
+      {
+        "country": "Gabon",
+        "years": 8,
+        "correlation": 0.421148592612341
+      },
+      {
+        "country": "Jordan",
+        "years": 13,
+        "correlation": 0.421800646635622
+      },
+      {
+        "country": "Burkina Faso",
+        "years": 12,
+        "correlation": 0.427999406867502
+      },
+      {
+        "country": "Brazil",
+        "years": 13,
+        "correlation": 0.431962029942819
+      },
+      {
+        "country": "Paraguay",
+        "years": 12,
+        "correlation": 0.43235215653905
+      },
+      {
+        "country": "Spain",
+        "years": 13,
+        "correlation": 0.441508145137367
+      },
+      {
+        "country": "Senegal",
+        "years": 13,
+        "correlation": 0.455588674926002
+      },
+      {
+        "country": "Guatemala",
+        "years": 13,
+        "correlation": 0.471692327722575
+      },
+      {
+        "country": "Nigeria",
+        "years": 11,
+        "correlation": 0.476532695906301
+      },
+      {
+        "country": "Dominican Republic",
+        "years": 13,
+        "correlation": 0.479319804386851
+      },
+      {
+        "country": "Moldova",
+        "years": 13,
+        "correlation": 0.481296659928503
+      },
+      {
+        "country": "Ukraine",
+        "years": 13,
+        "correlation": 0.484346880317494
+      },
+      {
+        "country": "Mali",
+        "years": 12,
+        "correlation": 0.53525236358819
+      },
+      {
+        "country": "Chile",
+        "years": 13,
+        "correlation": 0.586602254697795
+      },
+      {
+        "country": "Slovenia",
+        "years": 11,
+        "correlation": 0.597193566145051
+      },
+      {
+        "country": "Cambodia",
+        "years": 13,
+        "correlation": 0.598952340469053
+      },
+      {
+        "country": "Finland",
+        "years": 11,
+        "correlation": 0.606356708489751
+      },
+      {
+        "country": "Yemen",
+        "years": 9,
+        "correlation": 0.609263447731402
+      },
+      {
+        "country": "Sierra Leone",
+        "years": 11,
+        "correlation": 0.622766420229382
+      },
+      {
+        "country": "Morocco",
+        "years": 8,
+        "correlation": 0.622912251432742
+      },
+      {
+        "country": "Palestinian Territories",
+        "years": 11,
+        "correlation": 0.652535891793441
+      },
+      {
+        "country": "Kazakhstan",
+        "years": 13,
+        "correlation": 0.654898194077814
+      },
+      {
+        "country": "Venezuela",
+        "years": 13,
+        "correlation": 0.681646634674829
+      },
+      {
+        "country": "Kyrgyzstan",
+        "years": 13,
+        "correlation": 0.686784375946159
+      },
+      {
+        "country": "Lithuania",
+        "years": 13,
+        "correlation": 0.688032979577114
+      },
+      {
+        "country": "Tajikistan",
+        "years": 12,
+        "correlation": 0.693429964428203
+      },
+      {
+        "country": "Madagascar",
+        "years": 10,
+        "correlation": 0.698062754687122
+      },
+      {
+        "country": "Montenegro",
+        "years": 11,
+        "correlation": 0.701982847849009
+      },
+      {
+        "country": "Poland",
+        "years": 11,
+        "correlation": 0.704969833316157
+      },
+      {
+        "country": "Bahrain",
+        "years": 9,
+        "correlation": 0.706573753292402
+      },
+      {
+        "country": "Benin",
+        "years": 10,
+        "correlation": 0.710042491874642
+      },
+      {
+        "country": "Guinea",
+        "years": 8,
+        "correlation": 0.737131977681741
+      },
+      {
+        "country": "Cameroon",
+        "years": 13,
+        "correlation": 0.749984981333665
+      },
+      {
+        "country": "Bosnia and Herzegovina",
+        "years": 11,
+        "correlation": 0.76542808392355
+      },
+      {
+        "country": "Germany",
+        "years": 13,
+        "correlation": 0.770196318339306
+      },
+      {
+        "country": "Ecuador",
+        "years": 13,
+        "correlation": 0.771297400258503
+      },
+      {
+        "country": "Czech Republic",
+        "years": 11,
+        "correlation": 0.771544638813579
+      },
+      {
+        "country": "Russia",
+        "years": 13,
+        "correlation": 0.777270214024183
+      },
+      {
+        "country": "Uruguay",
+        "years": 13,
+        "correlation": 0.788194274620682
+      },
+      {
+        "country": "China",
+        "years": 13,
+        "correlation": 0.791817229826754
+      },
+      {
+        "country": "Peru",
+        "years": 13,
+        "correlation": 0.799012746061699
+      },
+      {
+        "country": "Malta",
+        "years": 9,
+        "correlation": 0.803467748691528
+      },
+      {
+        "country": "Nicaragua",
+        "years": 13,
+        "correlation": 0.804994206578245
+      },
+      {
+        "country": "Serbia",
+        "years": 11,
+        "correlation": 0.822561489130218
+      },
+      {
+        "country": "Italy",
+        "years": 13,
+        "correlation": 0.824180402823282
+      },
+      {
+        "country": "Macedonia",
+        "years": 11,
+        "correlation": 0.824713683981876
+      },
+      {
+        "country": "Mongolia",
+        "years": 11,
+        "correlation": 0.824839302693066
+      },
+      {
+        "country": "Latvia",
+        "years": 12,
+        "correlation": 0.84405543788867
+      },
+      {
+        "country": "Togo",
+        "years": 8,
+        "correlation": 0.853187613218408
+      },
+      {
+        "country": "Romania",
+        "years": 12,
+        "correlation": 0.857041416343507
+      },
+      {
+        "country": "Portugal",
+        "years": 11,
+        "correlation": 0.865607027484428
+      },
+      {
+        "country": "Estonia",
+        "years": 12,
+        "correlation": 0.866784106191456
+      },
+      {
+        "country": "Uzbekistan",
+        "years": 12,
+        "correlation": 0.874570415707669
+      },
+      {
+        "country": "Cyprus",
+        "years": 10,
+        "correlation": 0.875033902552914
+      },
+      {
+        "country": "Slovakia",
+        "years": 10,
+        "correlation": 0.882769601413705
+      },
+      {
+        "country": "Georgia",
+        "years": 13,
+        "correlation": 0.894927639074749
+      },
+      {
+        "country": "Hungary",
+        "years": 11,
+        "correlation": 0.898143289651906
+      },
+      {
+        "country": "Greece",
+        "years": 12,
+        "correlation": 0.909287187537988
+      },
+      {
+        "country": "Philippines",
+        "years": 13,
+        "correlation": 0.920978114954438
+      },
+      {
+        "country": "Bulgaria",
+        "years": 10,
+        "correlation": 0.937440979719133
+      }
+    ]
+  },
+  "compare": [
+    {
+      "country": "Germany",
+      "measure": "score",
+      "label": "Total score",
+      "value": 7.118364334,
+      "year": 2018,
+      "below": 90.9677419354839
+    },
+    {
+      "country": "China",
+      "measure": "score",
+      "label": "Total score",
+      "value": 5.131433964,
+      "year": 2018,
+      "below": 37.4193548387097
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "score",
+      "label": "Total score",
+      "value": 5.362474918,
+      "year": 2017,
+      "below": 47.0967741935484
+    },
+    {
+      "country": "Germany",
+      "measure": "gdp",
+      "label": "GDP per person (logarithm)",
+      "value": 10.73094463,
+      "year": 2018,
+      "below": 89.4039735099338
+    },
+    {
+      "country": "China",
+      "measure": "gdp",
+      "label": "GDP per person (logarithm)",
+      "value": 9.694375992,
+      "year": 2018,
+      "below": 58.2781456953642
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "gdp",
+      "label": "GDP per person (logarithm)",
+      "value": 10.9340868,
+      "year": 2017,
+      "below": 94.7019867549669
+    },
+    {
+      "country": "Germany",
+      "measure": "support",
+      "label": "Social support",
+      "value": 0.919763148,
+      "year": 2018,
+      "below": 83.7662337662338
+    },
+    {
+      "country": "China",
+      "measure": "support",
+      "label": "Social support",
+      "value": 0.787605345,
+      "year": 2018,
+      "below": 34.4155844155844
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "support",
+      "label": "Social support",
+      "value": 0.83106631,
+      "year": 2017,
+      "below": 48.7012987012987
+    },
+    {
+      "country": "Germany",
+      "measure": "health",
+      "label": "Healthy life expectancy",
+      "value": 72.19999695,
+      "year": 2018,
+      "below": 83.4437086092715
+    },
+    {
+      "country": "China",
+      "measure": "health",
+      "label": "Healthy life expectancy",
+      "value": 69.30000305,
+      "year": 2018,
+      "below": 77.4834437086093
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "health",
+      "label": "Healthy life expectancy",
+      "value": 75.90731812,
+      "year": 2017,
+      "below": 99.3377483443709
+    },
+    {
+      "country": "Germany",
+      "measure": "freedom",
+      "label": "Freedom to make life choices",
+      "value": 0.8768875,
+      "year": 2018,
+      "below": 74.6753246753247
+    },
+    {
+      "country": "China",
+      "measure": "freedom",
+      "label": "Freedom to make life choices",
+      "value": 0.895377696,
+      "year": 2018,
+      "below": 80.5194805194805
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "freedom",
+      "label": "Freedom to make life choices",
+      "value": 0.830657244,
+      "year": 2017,
+      "below": 59.7402597402597
+    },
+    {
+      "country": "Germany",
+      "measure": "generosity",
+      "label": "Generosity",
+      "value": 0.030199649,
+      "year": 2018,
+      "below": 62
+    },
+    {
+      "country": "China",
+      "measure": "generosity",
+      "label": "Generosity",
+      "value": -0.174899161,
+      "year": 2018,
+      "below": 17.3333333333333
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "generosity",
+      "label": "Generosity",
+      "value": 0.128979281,
+      "year": 2017,
+      "below": 87.3333333333333
+    },
+    {
+      "country": "Germany",
+      "measure": "corruption",
+      "label": "Perceived corruption",
+      "value": 0.495673954,
+      "year": 2018,
+      "below": 10.8843537414966
+    },
+    {
+      "country": "China",
+      "measure": "corruption",
+      "label": "Perceived corruption",
+      "value": null,
+      "year": null,
+      "below": null
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "corruption",
+      "label": "Perceived corruption",
+      "value": 0.415810198,
+      "year": 2017,
+      "below": 9.52380952380952
+    },
+    {
+      "country": "Germany",
+      "measure": "positive",
+      "label": "Positive feelings",
+      "value": 0.780280411,
+      "year": 2018,
+      "below": 69.4805194805195
+    },
+    {
+      "country": "China",
+      "measure": "positive",
+      "label": "Positive feelings",
+      "value": 0.85578388,
+      "year": 2018,
+      "below": 91.5584415584416
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "positive",
+      "label": "Positive feelings",
+      "value": 0.63953346,
+      "year": 2017,
+      "below": 26.6233766233766
+    },
+    {
+      "country": "Germany",
+      "measure": "negative",
+      "label": "Negative feelings",
+      "value": 0.243214577,
+      "year": 2018,
+      "below": 31.1688311688312
+    },
+    {
+      "country": "China",
+      "measure": "negative",
+      "label": "Negative feelings",
+      "value": 0.189639792,
+      "year": 2018,
+      "below": 10.3896103896104
+    },
+    {
+      "country": "Hong Kong",
+      "measure": "negative",
+      "label": "Negative feelings",
+      "value": 0.200593412,
+      "year": 2017,
+      "below": 16.8831168831169
+    }
+  ],
+  "series": [
+    {
+      "country": "Germany",
+      "year": 2005,
+      "score": 6.619549751,
+      "gdp": 10.53751945,
+      "freedom": 0.846623778
+    },
+    {
+      "country": "Germany",
+      "year": 2007,
+      "score": 6.416819572,
+      "gdp": 10.60840321,
+      "freedom": 0.800878227
+    },
+    {
+      "country": "Germany",
+      "year": 2008,
+      "score": 6.521790028,
+      "gdp": 10.62106991,
+      "freedom": 0.765556991
+    },
+    {
+      "country": "Germany",
+      "year": 2009,
+      "score": 6.64149332,
+      "gdp": 10.56577492,
+      "freedom": 0.843784511
+    },
+    {
+      "country": "Germany",
+      "year": 2010,
+      "score": 6.724531174,
+      "gdp": 10.60729599,
+      "freedom": 0.842656434
+    },
+    {
+      "country": "Germany",
+      "year": 2011,
+      "score": 6.621312141,
+      "gdp": 10.6617794,
+      "freedom": 0.906293273
+    },
+    {
+      "country": "Germany",
+      "year": 2012,
+      "score": 6.702362061,
+      "gdp": 10.66480923,
+      "freedom": 0.904440463
+    },
+    {
+      "country": "Germany",
+      "year": 2013,
+      "score": 6.965125084,
+      "gdp": 10.66696453,
+      "freedom": 0.894312978
+    },
+    {
+      "country": "Germany",
+      "year": 2014,
+      "score": 6.984214306,
+      "gdp": 10.68190861,
+      "freedom": 0.898683429
+    },
+    {
+      "country": "Germany",
+      "year": 2015,
+      "score": 7.037137508,
+      "gdp": 10.69053364,
+      "freedom": 0.889428854
+    },
+    {
+      "country": "Germany",
+      "year": 2016,
+      "score": 6.873763084,
+      "gdp": 10.70171165,
+      "freedom": 0.870515049
+    },
+    {
+      "country": "Germany",
+      "year": 2017,
+      "score": 7.074324608,
+      "gdp": 10.71949959,
+      "freedom": 0.840727866
+    },
+    {
+      "country": "Germany",
+      "year": 2018,
+      "score": 7.118364334,
+      "gdp": 10.73094463,
+      "freedom": 0.8768875
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2008,
+      "score": 3.723589897,
+      "gdp": 7.168690205,
+      "freedom": 0.718114316
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2009,
+      "score": 4.401778221,
+      "gdp": 7.333789825,
+      "freedom": 0.678896368
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2010,
+      "score": 4.75838089,
+      "gdp": 7.386628628,
+      "freedom": 0.60012722
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2011,
+      "score": 3.83171916,
+      "gdp": 7.415018559,
+      "freedom": 0.495901406
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2012,
+      "score": 3.782937527,
+      "gdp": 7.517126083,
+      "freedom": 0.530935049
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2013,
+      "score": 3.572100401,
+      "gdp": 7.522237778,
+      "freedom": 0.577955365
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2014,
+      "score": 3.130895615,
+      "gdp": 7.516955376,
+      "freedom": 0.508514047
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2015,
+      "score": 3.982854605,
+      "gdp": 7.500538826,
+      "freedom": 0.388927579
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2016,
+      "score": 4.220168591,
+      "gdp": 7.497038364,
+      "freedom": 0.522566199
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2017,
+      "score": 2.66171813,
+      "gdp": 7.497754574,
+      "freedom": 0.427010864
+    },
+    {
+      "country": "Afghanistan",
+      "year": 2018,
+      "score": 2.694303274,
+      "gdp": 7.494587898,
+      "freedom": 0.373535544
+    },
+    {
+      "country": "India",
+      "year": 2006,
+      "score": 5.348258972,
+      "gdp": 8.137375832,
+      "freedom": 0.773737073
+    },
+    {
+      "country": "India",
+      "year": 2007,
+      "score": 5.02679348,
+      "gdp": 8.21575737,
+      "freedom": 0.728892624
+    },
+    {
+      "country": "India",
+      "year": 2008,
+      "score": 5.145833015,
+      "gdp": 8.239232063,
+      "freedom": 0.755839646
+    },
+    {
+      "country": "India",
+      "year": 2009,
+      "score": 4.521517754,
+      "gdp": 8.306424141,
+      "freedom": 0.678643644
+    },
+    {
+      "country": "India",
+      "year": 2010,
+      "score": 4.989277363,
+      "gdp": 8.390426636,
+      "freedom": 0.783060372
+    },
+    {
+      "country": "India",
+      "year": 2011,
+      "score": 4.634871483,
+      "gdp": 8.441580772,
+      "freedom": 0.837551653
+    },
+    {
+      "country": "India",
+      "year": 2012,
+      "score": 4.720146656,
+      "gdp": 8.482096672,
+      "freedom": 0.609320104
+    },
+    {
+      "country": "India",
+      "year": 2013,
+      "score": 4.427788734,
+      "gdp": 8.531806946,
+      "freedom": 0.740176618
+    },
+    {
+      "country": "India",
+      "year": 2014,
+      "score": 4.424379349,
+      "gdp": 8.591399193,
+      "freedom": 0.809382915
+    },
+    {
+      "country": "India",
+      "year": 2015,
+      "score": 4.342079163,
+      "gdp": 8.65811348,
+      "freedom": 0.777225256
+    },
+    {
+      "country": "India",
+      "year": 2016,
+      "score": 4.179177284,
+      "gdp": 8.715342522,
+      "freedom": 0.820068777
+    },
+    {
+      "country": "India",
+      "year": 2017,
+      "score": 4.046111107,
+      "gdp": 8.768212318,
+      "freedom": 0.88585043
+    },
+    {
+      "country": "India",
+      "year": 2018,
+      "score": 3.818068743,
+      "gdp": 8.830280304,
+      "freedom": 0.890443385
+    },
+    {
+      "country": "Finland",
+      "year": 2006,
+      "score": 7.672449112,
+      "gdp": 10.61019421,
+      "freedom": 0.968580484
+    },
+    {
+      "country": "Finland",
+      "year": 2008,
+      "score": 7.67062664,
+      "gdp": 10.65901375,
+      "freedom": 0.934178948
+    },
+    {
+      "country": "Finland",
+      "year": 2010,
+      "score": 7.393264294,
+      "gdp": 10.59283066,
+      "freedom": 0.916009128
+    },
+    {
+      "country": "Finland",
+      "year": 2011,
+      "score": 7.354225159,
+      "gdp": 10.6135788,
+      "freedom": 0.936448395
+    },
+    {
+      "country": "Finland",
+      "year": 2012,
+      "score": 7.420209408,
+      "gdp": 10.59445572,
+      "freedom": 0.920968115
+    },
+    {
+      "country": "Finland",
+      "year": 2013,
+      "score": 7.444635868,
+      "gdp": 10.58223915,
+      "freedom": 0.918625355
+    },
+    {
+      "country": "Finland",
+      "year": 2014,
+      "score": 7.384571075,
+      "gdp": 10.57176685,
+      "freedom": 0.933043957
+    },
+    {
+      "country": "Finland",
+      "year": 2015,
+      "score": 7.447925568,
+      "gdp": 10.56982231,
+      "freedom": 0.929861903
+    },
+    {
+      "country": "Finland",
+      "year": 2016,
+      "score": 7.659843445,
+      "gdp": 10.58807755,
+      "freedom": 0.948372185
+    },
+    {
+      "country": "Finland",
+      "year": 2017,
+      "score": 7.788251877,
+      "gdp": 10.61117172,
+      "freedom": 0.962198973
+    },
+    {
+      "country": "Finland",
+      "year": 2018,
+      "score": 7.85810709,
+      "gdp": 10.63605976,
+      "freedom": 0.937807381
+    },
+    {
+      "country": "China",
+      "year": 2006,
+      "score": 4.560495377,
+      "gdp": 8.765777588,
+      "freedom": null
+    },
+    {
+      "country": "China",
+      "year": 2007,
+      "score": 4.86286211,
+      "gdp": 8.893610001,
+      "freedom": null
+    },
+    {
+      "country": "China",
+      "year": 2008,
+      "score": 4.84629488,
+      "gdp": 8.980648994,
+      "freedom": 0.853072047
+    },
+    {
+      "country": "China",
+      "year": 2009,
+      "score": 4.454360962,
+      "gdp": 9.065513611,
+      "freedom": 0.771143258
+    },
+    {
+      "country": "China",
+      "year": 2010,
+      "score": 4.652736664,
+      "gdp": 9.161761284,
+      "freedom": 0.804793596
+    },
+    {
+      "country": "China",
+      "year": 2011,
+      "score": 5.037207603,
+      "gdp": 9.248056412,
+      "freedom": 0.824162364
+    },
+    {
+      "country": "China",
+      "year": 2012,
+      "score": 5.094917297,
+      "gdp": 9.318813324,
+      "freedom": 0.808255136
+    },
+    {
+      "country": "China",
+      "year": 2013,
+      "score": 5.241090298,
+      "gdp": 9.388590813,
+      "freedom": 0.804723918
+    },
+    {
+      "country": "China",
+      "year": 2014,
+      "score": 5.195619106,
+      "gdp": 9.453964233,
+      "freedom": null
+    },
+    {
+      "country": "China",
+      "year": 2015,
+      "score": 5.303877831,
+      "gdp": 9.515608788,
+      "freedom": null
+    },
+    {
+      "country": "China",
+      "year": 2016,
+      "score": 5.32495594,
+      "gdp": 9.575044632,
+      "freedom": null
+    },
+    {
+      "country": "China",
+      "year": 2017,
+      "score": 5.099061489,
+      "gdp": 9.636177063,
+      "freedom": 0.877617598
+    },
+    {
+      "country": "China",
+      "year": 2018,
+      "score": 5.131433964,
+      "gdp": 9.694375992,
+      "freedom": 0.895377696
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2006,
+      "score": 5.511187077,
+      "gdp": 10.6809864,
+      "freedom": 0.90982008
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2008,
+      "score": 5.137261868,
+      "gdp": 10.75010872,
+      "freedom": 0.922211289
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2009,
+      "score": 5.397055626,
+      "gdp": 10.72305679,
+      "freedom": 0.918026328
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2010,
+      "score": 5.642834663,
+      "gdp": 10.78119755,
+      "freedom": 0.890417695
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2011,
+      "score": 5.474010944,
+      "gdp": 10.82149601,
+      "freedom": 0.894330144
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2012,
+      "score": 5.483764648,
+      "gdp": 10.82731628,
+      "freedom": 0.879752457
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2014,
+      "score": 5.458050728,
+      "gdp": 10.87406635,
+      "freedom": 0.843082368
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2016,
+      "score": 5.498420715,
+      "gdp": 10.90435696,
+      "freedom": 0.799743414
+    },
+    {
+      "country": "Hong Kong",
+      "year": 2017,
+      "score": 5.362474918,
+      "gdp": 10.9340868,
+      "freedom": 0.830657244
+    }
+  ]
+}

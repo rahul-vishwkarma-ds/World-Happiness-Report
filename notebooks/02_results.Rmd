@@ -1,0 +1,212 @@
+# 2. Results
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(message = FALSE, dpi = 160, fig.path = "figures/02_results_", comment = "")
+```
+
+All tables and figures of the three runs, read from the records in [`experiments/01_happiness`](../experiments/01_happiness/hypothesis.yaml). The data are
+described in [`01_data.md`](01_data.md). This page is made from [`02_results.Rmd`](02_results.Rmd) by `Rscript scripts/render_notebooks.R`.
+
+```{r}
+pkgload::load_all("..", quiet = TRUE)
+
+folder <- file.path(read_settings("paths")$experiments, "01_happiness")
+labels <- c(r01_three_years = "**2015 to 2018 (main result)**", r02_all_countries = "Any year, all countries",
+            r03_report = "Report of 2024")
+runs <- lapply(names(labels), function(label) read_run(file.path(folder, label))$metrics)
+names(runs) <- names(labels)
+main <- runs$r01_three_years
+summary <- read_json(file.path(folder, "data_summary.json"))
+data <- load_data()
+values <- latest_values(data, read_settings("analysis"))
+```
+
+## Where are people most satisfied?
+
+```{r ranking, fig.width = 8.5, fig.height = 5.2, fig.cap = "The ten highest and ten lowest total scores, and Germany. Year in brackets if it is not 2018"}
+plot_ranking(main$ranking)
+```
+
+```{r}
+knitr::kable(data.frame(Mean = number(main$score$mean), Lowest = number(main$score$min), `First quartile` = number(main$score$q1),
+                        Median = number(main$score$median), `Third quartile` = number(main$score$q3), Highest = number(main$score$max),
+                        check.names = FALSE), align = "rrrrrr")
+```
+
+A quarter of the `r main$countries` countries has a score above `r number(main$score$q3)`. Germany is number
+`r main$ranking$rank[main$ranking$country == "Germany"]`. The World Happiness Report ranks by the average of three years, so its order differs a little.
+
+## What do happy countries have in common?
+
+Averages of the ten countries with the highest and of the ten with the lowest scores:
+
+```{r}
+ends <- main$ends
+show <- function(column) mapply(with_unit, column, ends$factor)
+knitr::kable(data.frame(Factor = sub(" (logarithm)", "", ends$label, fixed = TRUE), `Ten highest` = show(ends$highest),
+                        `Ten lowest` = show(ends$lowest), `All countries` = show(ends$all), check.names = FALSE), align = "lrrr")
+```
+
+The GDP is averaged on the logarithmic scale, so that one very rich country does not count too much. Countries without a value are left out: among the ten lowest,
+Syria has no GDP and no generosity.
+
+All countries together: the correlation of every factor with the total score.
+
+```{r correlations, fig.width = 8.5, fig.height = 3.4, fig.cap = "Correlation of every factor with the total score, with 95 % intervals. Blue: the interval does not contain zero"}
+plot_correlations(main)
+```
+
+```{r scatter, fig.width = 8.5, fig.height = 4.6, fig.cap = "Every point is a country: its latest total score and its latest value of the factor"}
+points <- do.call(rbind, lapply(seq_len(nrow(FACTORS)), function(i) {
+  data.frame(score = values$score, value = values[[FACTORS$key[i]]], label = factor(FACTORS$label[i], levels = FACTORS$label))
+}))
+ggplot2::ggplot(points[!is.na(points$value), ], ggplot2::aes(x = value, y = score)) +
+  ggplot2::geom_point(color = BLUE, alpha = 0.5, size = 1.2) +
+  ggplot2::facet_wrap(~ label, scales = "free_x", nrow = 2) +
+  ggplot2::labs(x = NULL, y = "Total score") + theme_report() +
+  ggplot2::theme(strip.text = ggplot2::element_text(size = 9))
+```
+
+**How sure is this?** The plan has no test that decides, because the data describe most countries of the world and not a random sample. The interval shows how
+exact a correlation of about 150 countries is. The correlation by ranks (Spearman) is a check that a few unusual countries cannot change much:
+
+```{r}
+rows <- main$correlations
+knitr::kable(data.frame(Factor = rows$label, Correlation = interval(rows), `By ranks` = number(rows$by_ranks), Countries = rows$countries,
+                        `Older than the score` = rows$older, check.names = FALSE), align = "lrrrr")
+```
+
+**Corruption is special.** By ranks, the correlation is only `r number(rows$by_ranks[rows$factor == "corruption"])`. In the figure, most countries are on the
+right side, where many people see corruption, and there the score can be high or low.
+
+```{r}
+few <- values$corruption < 0.5 & !is.na(values$corruption)
+rest <- correlate(values$score[!few], values$corruption[!few], 0.95)
+low_score <- values$country[few & values$score < 6]
+```
+
+In `r sum(few)` countries, less than half of the people see widespread corruption. `r sum(few & values$score > 6)` of them have a score above 6; the others are
+`r paste(paste(head(low_score, -1), collapse = ", "), "and", tail(low_score, 1))`. In all other countries, there is almost no relation between corruption and score (correlation `r number(rest$estimate)`).
+
+**Generosity** has a correlation of about zero. But its values are already adjusted for the GDP by the authors. So this does not say that people donate equally
+often in rich and poor countries.
+
+## The factors belong together
+
+Rich countries also have a longer healthy life and more support. The strongest correlations between two factors:
+
+```{r}
+between <- main$between[order(-abs(main$between$estimate)), ][1:6, ]
+name <- function(key) sub(" (logarithm)", "", FACTORS$label[match(key, FACTORS$key)], fixed = TRUE)
+knitr::kable(data.frame(First = name(between$first), Second = name(between$second), Correlation = number(between$estimate),
+                        Countries = between$countries), align = "llrr", row.names = FALSE)
+```
+
+So the correlations above cannot be added, and they do not say which of the factors matters. They also do not show causes: money may help people to be satisfied,
+satisfied people may work better, or a third thing, like peace or good government, may help both.
+
+## Three ways to choose the countries
+
+```{r}
+column <- function(run) {
+  rows <- run$correlations[match(main$correlations$factor, run$correlations$factor), ]
+  ifelse(is.na(rows$estimate), "", interval(rows))
+}
+table <- data.frame(main$correlations$label, sapply(runs, column))
+names(table) <- c("Factor", paste0(labels, ": ", sapply(runs, function(run) run$countries), " countries"))
+knitr::kable(table, align = "lrrr", row.names = FALSE)
+```
+
+The second column takes the latest value of any year. No correlation changes by more than
+`r all <- runs$r02_all_countries$correlations; change <- main$correlations$estimate - all$estimate[match(main$correlations$factor, all$factor)]; number(ceiling(100 * max(abs(change))) / 100)`.
+The third gives the two numbers of the first report: it uses a factor only from the year of the score, and only countries that have both factors.
+
+## Germany, China and Hong Kong
+
+```{r places, fig.width = 8.5, fig.height = 4, fig.cap = "Place of the three countries among all countries. For corruption and negative feelings, a low place is good"}
+plot_places(summary$compare)
+```
+
+```{r}
+compare <- summary$compare
+text <- ifelse(is.na(compare$value), "no data", number(compare$value))
+wide <- matrix(text, ncol = 3, byrow = TRUE, dimnames = list(NULL, unique(compare$country)))
+knitr::kable(data.frame(Factor = unique(compare$label), wide, check.names = FALSE), align = "lrrr")
+```
+
+Germany and China: values of 2018. Hong Kong: 2017.
+
+- **Total score:** Germany is far ahead. Hong Kong and China are close to each other in the middle.
+- **Money and health:** Hong Kong is richer than Germany, and its healthy life expectancy is one of the highest in the world.
+- **Freedom to make life choices:** in the latest year, China has the highest value of the three. The first report says that China is "far behind".
+  This came from box plots that mix all years. But the values change a lot from year to year, so the order of the three is not stable:
+
+```{r freedom, fig.width = 8.5, fig.height = 3.2, fig.cap = "Total score and freedom to make life choices over the years"}
+plot_years(summary$series, c("score", "freedom"), c("Germany", "China", "Hong Kong"))
+```
+
+China has no values for freedom from 2014 to 2016. In Hong Kong, the share fell from `r number(100 * max(summary$series$freedom[summary$series$country == "Hong Kong"], na.rm = TRUE), 0)` %
+in 2008 to `r number(100 * min(summary$series$freedom[summary$series$country == "Hong Kong"], na.rm = TRUE), 0)` % in 2016. All values are answers of people about their own
+freedom, not a measurement of rights. The data have nothing about food.
+
+## Does a country get happier when it gets richer?
+
+Rich countries have higher scores. This does not mean that a country gets happier while it gets richer:
+
+```{r years, fig.width = 8.5, fig.height = 3.2, fig.cap = "Total score and GDP per person over the years"}
+plot_years(summary$series, c("score", "gdp"), c("Germany", "Afghanistan", "India"))
+```
+
+**India** got much richer, and its score fell. To see whether this is an exception, the correlation of score and GDP over the years is calculated within every country with at
+least `r ENOUGH_YEARS` years of data:
+
+```{r within, fig.width = 8.5, fig.height = 2.8, fig.cap = "Correlation of total score and GDP over the years, one value per country"}
+within <- summary$within
+ggplot2::ggplot(within$by_country, ggplot2::aes(x = correlation, fill = correlation < 0)) +
+  ggplot2::geom_histogram(breaks = seq(-1, 1, 0.2), color = "white") +
+  ggplot2::scale_fill_manual(values = c("TRUE" = ORANGE, "FALSE" = BLUE), labels = c("TRUE" = "negative", "FALSE" = "positive"), name = NULL) +
+  ggplot2::labs(x = "Correlation within the country", y = "Countries") + theme_report()
+```
+
+```{r}
+chosen <- within$by_country[within$by_country$country %in% c("India", "Afghanistan", "Germany", "China", "Hong Kong", "Finland"), ]
+knitr::kable(transform(chosen, correlation = number(correlation)), row.names = FALSE, align = "lrr")
+```
+
+In `r within$negative` of `r within$countries` countries, the correlation is negative; the median is `r number(within$median)`. India has the lowest of all. A correlation over 8 to
+14 years is rough: both values change slowly, so two trends that have nothing to do with each other also give a strong correlation. The numbers only show that
+"richer means happier" is a statement about the comparison of countries, not about every country's own way.
+
+**Finland**, the country with the highest score, was not always on its way up. Its score fell from
+`r number(summary$series$score[summary$series$country == "Finland" & summary$series$year == 2006])` (2006) to
+`r number(summary$series$score[summary$series$country == "Finland" & summary$series$year == 2011])` (2011) and rose to
+`r number(summary$series$score[summary$series$country == "Finland" & summary$series$year == 2018])` (2018).
+
+## Are countries with more equal incomes happier?
+
+```{r}
+gini <- summary$gini
+average <- latest_of(data, "gini")
+gdp <- latest_of(data, "gdp")
+with_gdp <- cor(average$value, gdp$value[match(average$country, gdp$country)], use = "complete.obs")
+knitr::kable(data.frame(
+  `Gini index` = c("World Bank, average of 2000 to 2016", "Incomes named in the survey, latest value"),
+  `Correlation with the total score` = c(interval(gini$correlation), interval(gini$survey$correlation)),
+  Countries = c(gini$correlation$countries, gini$survey$correlation$countries), check.names = FALSE), align = "lrr")
+```
+
+Yes: the more unequal the incomes, the lower the score. The relation is weaker than for money, health and support. Both indices show it. Richer countries also have more equal incomes (correlation of the World
+Bank's index and the GDP: `r number(with_gdp)`),
+so this can be another view of the same difference between rich and poor countries.
+
+## The first report
+
+The run `r03_report` gives the numbers of the report of 2024 from the raw file: correlations of `r number(runs$r03_report$correlations$estimate[1], 3)` (GDP) and
+`r number(runs$r03_report$correlations$estimate[2], 3)` (freedom) for `r runs$r03_report$countries` countries. What was wrong or missing is listed in
+[`archive/README.md`](../archive/README.md).
+
+## What this analysis cannot show
+
+- **No causes.** All results are about what goes together.
+- **No advice for one person.** An average of a country says little about how one person would live there. The data also do not say how satisfied people are who moved to a country.
+- **The time after 2018**, with the pandemic and new wars, is not in the data.

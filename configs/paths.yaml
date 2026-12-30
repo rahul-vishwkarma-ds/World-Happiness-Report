@@ -1,0 +1,5 @@
+# Files and folders. Read by read_settings("paths"). Relative paths are relative to the project folder.
+
+data: data/raw/Happiness.csv    # the course file: one row per country and year
+experiments: experiments        # one folder per plan, one run folder per analysis
+figures: report/figures         # figures of the README and the report

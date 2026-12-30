@@ -1,0 +1,13 @@
+max_age: 3
+same_year: false
+factors:
+- gdp
+- support
+- health
+- freedom
+- generosity
+- corruption
+- positive
+- negative
+complete: false
+level: 0.95

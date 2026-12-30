@@ -1,0 +1,1323 @@
+{
+  "countries": 165,
+  "score": {
+    "mean": 5.46132308933939,
+    "min": 2.694303274,
+    "q1": 4.659097195,
+    "median": 5.471553802,
+    "q3": 6.23511076,
+    "max": 7.85810709
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "country": "Finland",
+      "year": 2018,
+      "score": 7.85810709
+    },
+    {
+      "rank": 2,
+      "country": "Denmark",
+      "year": 2018,
+      "score": 7.648785591
+    },
+    {
+      "rank": 3,
+      "country": "Switzerland",
+      "year": 2018,
+      "score": 7.508586884
+    },
+    {
+      "rank": 4,
+      "country": "Iceland",
+      "year": 2017,
+      "score": 7.476213932
+    },
+    {
+      "rank": 5,
+      "country": "Netherlands",
+      "year": 2018,
+      "score": 7.463097095
+    },
+    {
+      "rank": 6,
+      "country": "Norway",
+      "year": 2018,
+      "score": 7.444262028
+    },
+    {
+      "rank": 7,
+      "country": "Austria",
+      "year": 2018,
+      "score": 7.396001816
+    },
+    {
+      "rank": 8,
+      "country": "Sweden",
+      "year": 2018,
+      "score": 7.374792099
+    },
+    {
+      "rank": 9,
+      "country": "New Zealand",
+      "year": 2018,
+      "score": 7.370285988
+    },
+    {
+      "rank": 10,
+      "country": "Luxembourg",
+      "year": 2018,
+      "score": 7.242630959
+    },
+    {
+      "rank": 11,
+      "country": "United Kingdom",
+      "year": 2018,
+      "score": 7.233445168
+    },
+    {
+      "rank": 12,
+      "country": "Australia",
+      "year": 2018,
+      "score": 7.17699337
+    },
+    {
+      "rank": 13,
+      "country": "Canada",
+      "year": 2018,
+      "score": 7.175496578
+    },
+    {
+      "rank": 14,
+      "country": "Costa Rica",
+      "year": 2018,
+      "score": 7.141074657
+    },
+    {
+      "rank": 15,
+      "country": "Germany",
+      "year": 2018,
+      "score": 7.118364334
+    },
+    {
+      "rank": 16,
+      "country": "Czech Republic",
+      "year": 2018,
+      "score": 7.034165382
+    },
+    {
+      "rank": 17,
+      "country": "Ireland",
+      "year": 2018,
+      "score": 6.962335587
+    },
+    {
+      "rank": 18,
+      "country": "Israel",
+      "year": 2018,
+      "score": 6.92717886
+    },
+    {
+      "rank": 19,
+      "country": "Malta",
+      "year": 2018,
+      "score": 6.909710884
+    },
+    {
+      "rank": 20,
+      "country": "Belgium",
+      "year": 2018,
+      "score": 6.89217186
+    },
+    {
+      "rank": 21,
+      "country": "United States",
+      "year": 2018,
+      "score": 6.882684708
+    },
+    {
+      "rank": 22,
+      "country": "Oman",
+      "year": 2011,
+      "score": 6.852982044
+    },
+    {
+      "rank": 23,
+      "country": "France",
+      "year": 2018,
+      "score": 6.665903568
+    },
+    {
+      "rank": 24,
+      "country": "Guatemala",
+      "year": 2018,
+      "score": 6.626591682
+    },
+    {
+      "rank": 25,
+      "country": "United Arab Emirates",
+      "year": 2018,
+      "score": 6.603743553
+    },
+    {
+      "rank": 26,
+      "country": "Mexico",
+      "year": 2018,
+      "score": 6.549578667
+    },
+    {
+      "rank": 27,
+      "country": "Italy",
+      "year": 2018,
+      "score": 6.516526699
+    },
+    {
+      "rank": 28,
+      "country": "Spain",
+      "year": 2018,
+      "score": 6.513370991
+    },
+    {
+      "rank": 29,
+      "country": "Taiwan Province of China",
+      "year": 2018,
+      "score": 6.467004776
+    },
+    {
+      "rank": 30,
+      "country": "Chile",
+      "year": 2018,
+      "score": 6.436220646
+    },
+    {
+      "rank": 31,
+      "country": "Kosovo",
+      "year": 2018,
+      "score": 6.391825676
+    },
+    {
+      "rank": 32,
+      "country": "Singapore",
+      "year": 2018,
+      "score": 6.374564171
+    },
+    {
+      "rank": 33,
+      "country": "Qatar",
+      "year": 2015,
+      "score": 6.374529362
+    },
+    {
+      "rank": 34,
+      "country": "Uruguay",
+      "year": 2018,
+      "score": 6.371714592
+    },
+    {
+      "rank": 35,
+      "country": "Saudi Arabia",
+      "year": 2018,
+      "score": 6.356393337
+    },
+    {
+      "rank": 36,
+      "country": "Lithuania",
+      "year": 2018,
+      "score": 6.308878899
+    },
+    {
+      "rank": 37,
+      "country": "Panama",
+      "year": 2018,
+      "score": 6.281434059
+    },
+    {
+      "rank": 38,
+      "country": "Cyprus",
+      "year": 2018,
+      "score": 6.276443005
+    },
+    {
+      "rank": 39,
+      "country": "El Salvador",
+      "year": 2018,
+      "score": 6.276246071
+    },
+    {
+      "rank": 40,
+      "country": "Suriname",
+      "year": 2012,
+      "score": 6.269286633
+    },
+    {
+      "rank": 41,
+      "country": "Slovenia",
+      "year": 2018,
+      "score": 6.249419212
+    },
+    {
+      "rank": 42,
+      "country": "Slovakia",
+      "year": 2018,
+      "score": 6.23511076
+    },
+    {
+      "rank": 43,
+      "country": "Bahrain",
+      "year": 2017,
+      "score": 6.227320671
+    },
+    {
+      "rank": 44,
+      "country": "Uzbekistan",
+      "year": 2018,
+      "score": 6.205460072
+    },
+    {
+      "rank": 45,
+      "country": "Poland",
+      "year": 2017,
+      "score": 6.201268196
+    },
+    {
+      "rank": 46,
+      "country": "Trinidad and Tobago",
+      "year": 2017,
+      "score": 6.191859722
+    },
+    {
+      "rank": 47,
+      "country": "Brazil",
+      "year": 2018,
+      "score": 6.190921783
+    },
+    {
+      "rank": 48,
+      "country": "Romania",
+      "year": 2018,
+      "score": 6.150878906
+    },
+    {
+      "rank": 49,
+      "country": "Ecuador",
+      "year": 2018,
+      "score": 6.128010273
+    },
+    {
+      "rank": 50,
+      "country": "Kuwait",
+      "year": 2017,
+      "score": 6.093905449
+    },
+    {
+      "rank": 51,
+      "country": "Estonia",
+      "year": 2018,
+      "score": 6.091302395
+    },
+    {
+      "rank": 52,
+      "country": "Hungary",
+      "year": 2017,
+      "score": 6.065038681
+    },
+    {
+      "rank": 53,
+      "country": "Thailand",
+      "year": 2018,
+      "score": 6.011561871
+    },
+    {
+      "rank": 54,
+      "country": "Kazakhstan",
+      "year": 2018,
+      "score": 6.00763607
+    },
+    {
+      "rank": 55,
+      "country": "Guyana",
+      "year": 2007,
+      "score": 5.992826462
+    },
+    {
+      "rank": 56,
+      "country": "Colombia",
+      "year": 2018,
+      "score": 5.983512402
+    },
+    {
+      "rank": 57,
+      "country": "Belize",
+      "year": 2014,
+      "score": 5.955646515
+    },
+    {
+      "rank": 58,
+      "country": "Serbia",
+      "year": 2018,
+      "score": 5.936493397
+    },
+    {
+      "rank": 59,
+      "country": "Portugal",
+      "year": 2018,
+      "score": 5.919822693
+    },
+    {
+      "rank": 60,
+      "country": "Bolivia",
+      "year": 2018,
+      "score": 5.915734291
+    },
+    {
+      "rank": 61,
+      "country": "Honduras",
+      "year": 2018,
+      "score": 5.908423901
+    },
+    {
+      "rank": 62,
+      "country": "Latvia",
+      "year": 2018,
+      "score": 5.901154041
+    },
+    {
+      "rank": 63,
+      "country": "Jamaica",
+      "year": 2017,
+      "score": 5.889759064
+    },
+    {
+      "rank": 64,
+      "country": "Bosnia and Herzegovina",
+      "year": 2018,
+      "score": 5.887401104
+    },
+    {
+      "rank": 65,
+      "country": "Mauritius",
+      "year": 2018,
+      "score": 5.88174057
+    },
+    {
+      "rank": 66,
+      "country": "Philippines",
+      "year": 2018,
+      "score": 5.869172573
+    },
+    {
+      "rank": 67,
+      "country": "South Korea",
+      "year": 2018,
+      "score": 5.840231419
+    },
+    {
+      "rank": 68,
+      "country": "Tajikistan",
+      "year": 2017,
+      "score": 5.829234123
+    },
+    {
+      "rank": 69,
+      "country": "Benin",
+      "year": 2018,
+      "score": 5.81982708
+    },
+    {
+      "rank": 70,
+      "country": "Nicaragua",
+      "year": 2018,
+      "score": 5.81895256
+    },
+    {
+      "rank": 71,
+      "country": "Japan",
+      "year": 2018,
+      "score": 5.793575287
+    },
+    {
+      "rank": 72,
+      "country": "Argentina",
+      "year": 2018,
+      "score": 5.792796612
+    },
+    {
+      "rank": 73,
+      "country": "Paraguay",
+      "year": 2017,
+      "score": 5.71329546
+    },
+    {
+      "rank": 74,
+      "country": "Moldova",
+      "year": 2018,
+      "score": 5.682277203
+    },
+    {
+      "rank": 75,
+      "country": "Peru",
+      "year": 2018,
+      "score": 5.679661274
+    },
+    {
+      "rank": 76,
+      "country": "Montenegro",
+      "year": 2018,
+      "score": 5.650189877
+    },
+    {
+      "rank": 77,
+      "country": "North Cyprus",
+      "year": 2018,
+      "score": 5.608056068
+    },
+    {
+      "rank": 78,
+      "country": "Croatia",
+      "year": 2018,
+      "score": 5.536271095
+    },
+    {
+      "rank": 79,
+      "country": "Russia",
+      "year": 2018,
+      "score": 5.513500214
+    },
+    {
+      "rank": 80,
+      "country": "Libya",
+      "year": 2018,
+      "score": 5.493977547
+    },
+    {
+      "rank": 81,
+      "country": "Congo (Brazzaville)",
+      "year": 2018,
+      "score": 5.490214348
+    },
+    {
+      "rank": 82,
+      "country": "Ghana",
+      "year": 2017,
+      "score": 5.481310844
+    },
+    {
+      "rank": 83,
+      "country": "Pakistan",
+      "year": 2018,
+      "score": 5.471553802
+    },
+    {
+      "rank": 84,
+      "country": "Mongolia",
+      "year": 2018,
+      "score": 5.464622974
+    },
+    {
+      "rank": 85,
+      "country": "Dominican Republic",
+      "year": 2018,
+      "score": 5.433215618
+    },
+    {
+      "rank": 86,
+      "country": "Cuba",
+      "year": 2006,
+      "score": 5.417868614
+    },
+    {
+      "rank": 87,
+      "country": "Greece",
+      "year": 2018,
+      "score": 5.40928936
+    },
+    {
+      "rank": 88,
+      "country": "Hong Kong",
+      "year": 2017,
+      "score": 5.362474918
+    },
+    {
+      "rank": 89,
+      "country": "Indonesia",
+      "year": 2018,
+      "score": 5.340295792
+    },
+    {
+      "rank": 90,
+      "country": "Malaysia",
+      "year": 2018,
+      "score": 5.338817596
+    },
+    {
+      "rank": 91,
+      "country": "Kyrgyzstan",
+      "year": 2018,
+      "score": 5.297383308
+    },
+    {
+      "rank": 92,
+      "country": "Vietnam",
+      "year": 2018,
+      "score": 5.295547009
+    },
+    {
+      "rank": 93,
+      "country": "Ivory Coast",
+      "year": 2018,
+      "score": 5.26837492
+    },
+    {
+      "rank": 94,
+      "country": "Nigeria",
+      "year": 2018,
+      "score": 5.252288342
+    },
+    {
+      "rank": 95,
+      "country": "Guinea",
+      "year": 2018,
+      "score": 5.25222683
+    },
+    {
+      "rank": 96,
+      "country": "Cameroon",
+      "year": 2018,
+      "score": 5.250737667
+    },
+    {
+      "rank": 97,
+      "country": "Macedonia",
+      "year": 2018,
+      "score": 5.239834785
+    },
+    {
+      "rank": 98,
+      "country": "Belarus",
+      "year": 2018,
+      "score": 5.233769894
+    },
+    {
+      "rank": 99,
+      "country": "Turkey",
+      "year": 2018,
+      "score": 5.185689449
+    },
+    {
+      "rank": 100,
+      "country": "Azerbaijan",
+      "year": 2018,
+      "score": 5.167995453
+    },
+    {
+      "rank": 101,
+      "country": "Lebanon",
+      "year": 2018,
+      "score": 5.167186737
+    },
+    {
+      "rank": 102,
+      "country": "Niger",
+      "year": 2018,
+      "score": 5.164007187
+    },
+    {
+      "rank": 103,
+      "country": "China",
+      "year": 2018,
+      "score": 5.131433964
+    },
+    {
+      "rank": 104,
+      "country": "Cambodia",
+      "year": 2018,
+      "score": 5.121837616
+    },
+    {
+      "rank": 105,
+      "country": "Bulgaria",
+      "year": 2018,
+      "score": 5.098813534
+    },
+    {
+      "rank": 106,
+      "country": "Bhutan",
+      "year": 2015,
+      "score": 5.082128525
+    },
+    {
+      "rank": 107,
+      "country": "Armenia",
+      "year": 2018,
+      "score": 5.062448502
+    },
+    {
+      "rank": 108,
+      "country": "Somaliland region",
+      "year": 2012,
+      "score": 5.057314396
+    },
+    {
+      "rank": 109,
+      "country": "Algeria",
+      "year": 2018,
+      "score": 5.043086052
+    },
+    {
+      "rank": 110,
+      "country": "Venezuela",
+      "year": 2018,
+      "score": 5.005663395
+    },
+    {
+      "rank": 111,
+      "country": "Albania",
+      "year": 2018,
+      "score": 5.004402637
+    },
+    {
+      "rank": 112,
+      "country": "Burkina Faso",
+      "year": 2018,
+      "score": 4.92723608
+    },
+    {
+      "rank": 113,
+      "country": "Gambia",
+      "year": 2018,
+      "score": 4.922099113
+    },
+    {
+      "rank": 114,
+      "country": "Nepal",
+      "year": 2018,
+      "score": 4.910086632
+    },
+    {
+      "rank": 115,
+      "country": "Morocco",
+      "year": 2018,
+      "score": 4.896791935
+    },
+    {
+      "rank": 116,
+      "country": "South Africa",
+      "year": 2018,
+      "score": 4.8839221
+    },
+    {
+      "rank": 117,
+      "country": "Laos",
+      "year": 2018,
+      "score": 4.85940218
+    },
+    {
+      "rank": 118,
+      "country": "Namibia",
+      "year": 2018,
+      "score": 4.834087849
+    },
+    {
+      "rank": 119,
+      "country": "Gabon",
+      "year": 2018,
+      "score": 4.783009052
+    },
+    {
+      "rank": 120,
+      "country": "Senegal",
+      "year": 2018,
+      "score": 4.769377232
+    },
+    {
+      "rank": 121,
+      "country": "Tunisia",
+      "year": 2018,
+      "score": 4.741132259
+    },
+    {
+      "rank": 122,
+      "country": "Somalia",
+      "year": 2016,
+      "score": 4.667941093
+    },
+    {
+      "rank": 123,
+      "country": "Ukraine",
+      "year": 2018,
+      "score": 4.661909103
+    },
+    {
+      "rank": 124,
+      "country": "Georgia",
+      "year": 2018,
+      "score": 4.659097195
+    },
+    {
+      "rank": 125,
+      "country": "Kenya",
+      "year": 2018,
+      "score": 4.655702591
+    },
+    {
+      "rank": 126,
+      "country": "Mozambique",
+      "year": 2018,
+      "score": 4.653713703
+    },
+    {
+      "rank": 127,
+      "country": "Jordan",
+      "year": 2018,
+      "score": 4.638933659
+    },
+    {
+      "rank": 128,
+      "country": "Turkmenistan",
+      "year": 2018,
+      "score": 4.620601654
+    },
+    {
+      "rank": 129,
+      "country": "Palestinian Territories",
+      "year": 2018,
+      "score": 4.5539217
+    },
+    {
+      "rank": 130,
+      "country": "Bangladesh",
+      "year": 2018,
+      "score": 4.499217033
+    },
+    {
+      "rank": 131,
+      "country": "Chad",
+      "year": 2018,
+      "score": 4.486325264
+    },
+    {
+      "rank": 132,
+      "country": "Iraq",
+      "year": 2017,
+      "score": 4.462399006
+    },
+    {
+      "rank": 133,
+      "country": "Mali",
+      "year": 2018,
+      "score": 4.415729523
+    },
+    {
+      "rank": 134,
+      "country": "Myanmar",
+      "year": 2018,
+      "score": 4.410633087
+    },
+    {
+      "rank": 135,
+      "country": "Sri Lanka",
+      "year": 2018,
+      "score": 4.400223255
+    },
+    {
+      "rank": 136,
+      "country": "Ethiopia",
+      "year": 2018,
+      "score": 4.379262447
+    },
+    {
+      "rank": 137,
+      "country": "Djibouti",
+      "year": 2011,
+      "score": 4.369193554
+    },
+    {
+      "rank": 138,
+      "country": "Uganda",
+      "year": 2018,
+      "score": 4.321714878
+    },
+    {
+      "rank": 139,
+      "country": "Mauritania",
+      "year": 2018,
+      "score": 4.313615322
+    },
+    {
+      "rank": 140,
+      "country": "Congo (Kinshasa)",
+      "year": 2017,
+      "score": 4.311033249
+    },
+    {
+      "rank": 141,
+      "country": "Sierra Leone",
+      "year": 2018,
+      "score": 4.305683136
+    },
+    {
+      "rank": 142,
+      "country": "Iran",
+      "year": 2018,
+      "score": 4.278117657
+    },
+    {
+      "rank": 143,
+      "country": "Swaziland",
+      "year": 2018,
+      "score": 4.211565018
+    },
+    {
+      "rank": 144,
+      "country": "Sudan",
+      "year": 2014,
+      "score": 4.138672829
+    },
+    {
+      "rank": 145,
+      "country": "Liberia",
+      "year": 2018,
+      "score": 4.134852886
+    },
+    {
+      "rank": 146,
+      "country": "Madagascar",
+      "year": 2018,
+      "score": 4.070586681
+    },
+    {
+      "rank": 147,
+      "country": "Zambia",
+      "year": 2018,
+      "score": 4.041488171
+    },
+    {
+      "rank": 148,
+      "country": "Togo",
+      "year": 2018,
+      "score": 4.022894859
+    },
+    {
+      "rank": 149,
+      "country": "Egypt",
+      "year": 2018,
+      "score": 4.005450726
+    },
+    {
+      "rank": 150,
+      "country": "Comoros",
+      "year": 2018,
+      "score": 3.972819567
+    },
+    {
+      "rank": 151,
+      "country": "India",
+      "year": 2018,
+      "score": 3.818068743
+    },
+    {
+      "rank": 152,
+      "country": "Lesotho",
+      "year": 2017,
+      "score": 3.795300722
+    },
+    {
+      "rank": 153,
+      "country": "Angola",
+      "year": 2014,
+      "score": 3.794837952
+    },
+    {
+      "rank": 154,
+      "country": "Burundi",
+      "year": 2018,
+      "score": 3.775283098
+    },
+    {
+      "rank": 155,
+      "country": "Zimbabwe",
+      "year": 2018,
+      "score": 3.616479874
+    },
+    {
+      "rank": 156,
+      "country": "Haiti",
+      "year": 2018,
+      "score": 3.614928007
+    },
+    {
+      "rank": 157,
+      "country": "Rwanda",
+      "year": 2018,
+      "score": 3.5610466
+    },
+    {
+      "rank": 158,
+      "country": "Central African Republic",
+      "year": 2017,
+      "score": 3.475862026
+    },
+    {
+      "rank": 159,
+      "country": "Syria",
+      "year": 2015,
+      "score": 3.46191287
+    },
+    {
+      "rank": 160,
+      "country": "Botswana",
+      "year": 2018,
+      "score": 3.4613657
+    },
+    {
+      "rank": 161,
+      "country": "Tanzania",
+      "year": 2018,
+      "score": 3.445023298
+    },
+    {
+      "rank": 162,
+      "country": "Malawi",
+      "year": 2018,
+      "score": 3.334633589
+    },
+    {
+      "rank": 163,
+      "country": "Yemen",
+      "year": 2018,
+      "score": 3.057513952
+    },
+    {
+      "rank": 164,
+      "country": "South Sudan",
+      "year": 2017,
+      "score": 2.816622496
+    },
+    {
+      "rank": 165,
+      "country": "Afghanistan",
+      "year": 2018,
+      "score": 2.694303274
+    }
+  ],
+  "correlations": [
+    {
+      "factor": "gdp",
+      "label": "GDP per person (logarithm)",
+      "estimate": 0.763326843717299,
+      "low": 0.690391526955451,
+      "high": 0.820900996119367,
+      "countries": 162,
+      "by_ranks": 0.777726970578398,
+      "older": 10
+    },
+    {
+      "factor": "health",
+      "label": "Healthy life expectancy",
+      "estimate": 0.753933214470568,
+      "low": 0.678630659683282,
+      "high": 0.813550878741022,
+      "countries": 162,
+      "by_ranks": 0.768347453420474,
+      "older": 2
+    },
+    {
+      "factor": "support",
+      "label": "Social support",
+      "estimate": 0.72198572699064,
+      "low": 0.639491932302993,
+      "high": 0.78804318264577,
+      "countries": 164,
+      "by_ranks": 0.759403098771646,
+      "older": 1
+    },
+    {
+      "factor": "freedom",
+      "label": "Freedom to make life choices",
+      "estimate": 0.551099517458617,
+      "low": 0.434937194897571,
+      "high": 0.649219493776603,
+      "countries": 165,
+      "by_ranks": 0.543963882136083,
+      "older": 1
+    },
+    {
+      "factor": "positive",
+      "label": "Positive feelings",
+      "estimate": 0.496349474041435,
+      "low": 0.371346222165819,
+      "high": 0.603680130638975,
+      "countries": 164,
+      "by_ranks": 0.495177723667923,
+      "older": 2
+    },
+    {
+      "factor": "generosity",
+      "label": "Generosity",
+      "estimate": 0.00272852414131629,
+      "low": -0.152010480922134,
+      "high": 0.157336974040459,
+      "countries": 161,
+      "by_ranks": 0.0268461007591442,
+      "older": 12
+    },
+    {
+      "factor": "corruption",
+      "label": "Perceived corruption",
+      "estimate": -0.379351476452454,
+      "low": -0.504428418787466,
+      "high": -0.238681534519459,
+      "countries": 161,
+      "by_ranks": -0.23248504715896,
+      "older": 9
+    },
+    {
+      "factor": "negative",
+      "label": "Negative feelings",
+      "estimate": -0.47932574452503,
+      "low": -0.588976731521291,
+      "high": -0.352345519421462,
+      "countries": 165,
+      "by_ranks": -0.455141185584912,
+      "older": 2
+    }
+  ],
+  "between": [
+    {
+      "first": "gdp",
+      "second": "support",
+      "estimate": 0.766755709018062,
+      "countries": 161
+    },
+    {
+      "first": "gdp",
+      "second": "health",
+      "estimate": 0.847353715831551,
+      "countries": 161
+    },
+    {
+      "first": "gdp",
+      "second": "freedom",
+      "estimate": 0.365102654217351,
+      "countries": 162
+    },
+    {
+      "first": "gdp",
+      "second": "generosity",
+      "estimate": -0.174828196926248,
+      "countries": 161
+    },
+    {
+      "first": "gdp",
+      "second": "corruption",
+      "estimate": -0.379954352646264,
+      "countries": 158
+    },
+    {
+      "first": "gdp",
+      "second": "positive",
+      "estimate": 0.300676519276463,
+      "countries": 161
+    },
+    {
+      "first": "gdp",
+      "second": "negative",
+      "estimate": -0.542274578656426,
+      "countries": 162
+    },
+    {
+      "first": "support",
+      "second": "health",
+      "estimate": 0.756182616162165,
+      "countries": 161
+    },
+    {
+      "first": "support",
+      "second": "freedom",
+      "estimate": 0.370038422353672,
+      "countries": 164
+    },
+    {
+      "first": "support",
+      "second": "generosity",
+      "estimate": -0.136783271287147,
+      "countries": 160
+    },
+    {
+      "first": "support",
+      "second": "corruption",
+      "estimate": -0.181019603532987,
+      "countries": 161
+    },
+    {
+      "first": "support",
+      "second": "positive",
+      "estimate": 0.37089178540764,
+      "countries": 164
+    },
+    {
+      "first": "support",
+      "second": "negative",
+      "estimate": -0.639933984526887,
+      "countries": 164
+    },
+    {
+      "first": "health",
+      "second": "freedom",
+      "estimate": 0.380160370859097,
+      "countries": 162
+    },
+    {
+      "first": "health",
+      "second": "generosity",
+      "estimate": -0.139040437056004,
+      "countries": 160
+    },
+    {
+      "first": "health",
+      "second": "corruption",
+      "estimate": -0.306725231593786,
+      "countries": 158
+    },
+    {
+      "first": "health",
+      "second": "positive",
+      "estimate": 0.28984455237309,
+      "countries": 161
+    },
+    {
+      "first": "health",
+      "second": "negative",
+      "estimate": -0.518757901515924,
+      "countries": 162
+    },
+    {
+      "first": "freedom",
+      "second": "generosity",
+      "estimate": 0.244636608798491,
+      "countries": 161
+    },
+    {
+      "first": "freedom",
+      "second": "corruption",
+      "estimate": -0.408032764312793,
+      "countries": 161
+    },
+    {
+      "first": "freedom",
+      "second": "positive",
+      "estimate": 0.641191740960271,
+      "countries": 164
+    },
+    {
+      "first": "freedom",
+      "second": "negative",
+      "estimate": -0.38995893681233,
+      "countries": 165
+    },
+    {
+      "first": "generosity",
+      "second": "corruption",
+      "estimate": -0.258123965438954,
+      "countries": 158
+    },
+    {
+      "first": "generosity",
+      "second": "positive",
+      "estimate": 0.210037304773685,
+      "countries": 160
+    },
+    {
+      "first": "generosity",
+      "second": "negative",
+      "estimate": 0.0342578197865907,
+      "countries": 161
+    },
+    {
+      "first": "corruption",
+      "second": "positive",
+      "estimate": -0.266104020089311,
+      "countries": 161
+    },
+    {
+      "first": "corruption",
+      "second": "negative",
+      "estimate": 0.261403131002155,
+      "countries": 161
+    },
+    {
+      "first": "positive",
+      "second": "negative",
+      "estimate": -0.409967122976019,
+      "countries": 164
+    }
+  ],
+  "ends": [
+    {
+      "factor": "gdp",
+      "label": "GDP per person (logarithm)",
+      "highest": 10.847350119,
+      "lowest": 7.6552624702,
+      "all": 9.26323133040741
+    },
+    {
+      "factor": "support",
+      "label": "Social support",
+      "highest": 0.9421225668,
+      "lowest": 0.5789520948,
+      "all": 0.803008626292683
+    },
+    {
+      "factor": "health",
+      "label": "Healthy life expectancy",
+      "highest": 72.829999542,
+      "lowest": 55.149999998,
+      "all": 64.0425133640124
+    },
+    {
+      "factor": "freedom",
+      "label": "Freedom to make life choices",
+      "highest": 0.9297923863,
+      "lowest": 0.6415174365,
+      "all": 0.776994773290909
+    },
+    {
+      "factor": "generosity",
+      "label": "Generosity",
+      "highest": 0.0667194872,
+      "lowest": 0.0554851498,
+      "all": -0.0159979269937888
+    },
+    {
+      "factor": "corruption",
+      "label": "Perceived corruption",
+      "highest": 0.3393660323,
+      "lowest": 0.7124963105,
+      "all": 0.723624257546584
+    },
+    {
+      "factor": "positive",
+      "label": "Positive feelings",
+      "highest": 0.8150538386,
+      "lowest": 0.5909659953,
+      "all": 0.706765400012195
+    },
+    {
+      "factor": "negative",
+      "label": "Negative feelings",
+      "highest": 0.1900830194,
+      "lowest": 0.3998964785,
+      "all": 0.296095629145455
+    }
+  ],
+  "missing": {
+    "gdp": ["North Cyprus", "Somaliland region", "Somalia"],
+    "support": ["Oman"],
+    "health": ["North Cyprus", "Somaliland region", "Swaziland"],
+    "freedom": [],
+    "generosity": ["North Cyprus", "Cuba", "Somaliland region", "Somalia"],
+    "corruption": ["Oman", "Cuba", "China", "Turkmenistan"],
+    "positive": ["Oman"],
+    "negative": []
+  }
+}

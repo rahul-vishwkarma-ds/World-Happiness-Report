@@ -1,0 +1,7 @@
+max_age: any
+same_year: true
+factors:
+- gdp
+- freedom
+complete: true
+level: 0.95

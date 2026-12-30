@@ -1,0 +1,12 @@
+^renv$
+^renv\.lock$
+^.*\.Rproj$
+^\.Rproj\.user$
+^archive$
+^configs$
+^data$
+^docs$
+^experiments$
+^notebooks$
+^report$
+^scripts$

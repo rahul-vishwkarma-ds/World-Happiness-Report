@@ -1,0 +1,2 @@
+# The records hold the checksum of the data: no change of line endings on Windows
+data/raw/*.csv -text

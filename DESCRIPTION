@@ -1,0 +1,18 @@
+Package: happinessfactors
+Title: What Do Happy Countries Have in Common?
+Version: 0.1.0
+Author: Rahul Vishwkarma
+Description: The total score of the World Happiness Report 2019 and eight factors, described for up to 165 countries: the
+    latest value of every country, ranking, correlations with intervals, missing values, Gini index and changes over the
+    years. Settings in YAML files, one plan with one folder per run, and records from which every reported number comes.
+Depends: R (>= 4.3)
+Imports:
+    ggplot2,
+    jsonlite,
+    yaml
+Suggests:
+    knitr,
+    pkgload,
+    testthat,
+    withr
+Encoding: UTF-8

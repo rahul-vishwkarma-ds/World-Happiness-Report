@@ -1,0 +1,118 @@
+% Source of 01_happiness_report.pdf, made by scripts/make_report.R: change the text in R/report.R.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.4cm,top=1.1cm,bottom=1.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,booktabs,graphicx,tabularx}
+\definecolor{accent}{HTML}{1F3A7A}   % headings
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\head}[1]{\vspace{5pt}{\large\bfseries\color{accent} #1}\par\vspace{-3pt}{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} What Do Happy Countries Have in Common?}\par\vspace{2pt}
+{\small Rahul Vishwkarma \textperiodcentered{} 30 December 2026\\
+Course project with Md Jubirul Alam, Rafay Maqsood and Syed Hassan Saqlain Tayyab, TU Dortmund}\par
+
+\head{Question}
+
+{\small ``Paul'' wants to leave Germany. Where are people most satisfied with their lives, and what do these countries have in common? The data are those of the World Happiness Report 2019. \textbf{Statement of the plan:} in happier countries, people are richer, live longer in good health, have more support and more freedom. All results were known before this version was planned: it is a corrected analysis of the course project of 2024. It describes countries and does not show causes.\par}
+
+\head{Setup}
+
+{\footnotesize
+\begin{minipage}[t]{0.485\linewidth}
+\begin{tabularx}{\linewidth}[t]{@{}lL@{}}
+\multicolumn{2}{@{}l}{\textbf{\color{accent}Data}} \\
+\midrule
+Rows & 1,704: 165 countries, 2005 to 2018 \\
+Total score & average answer, 0 (worst possible life) to 10 (best possible life) \\
+Factors & eight, see the table below \\
+Countries & 156 with a score from 2015 or later; 136 of them from 2018 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{tabularx}{\linewidth}[t]{@{}lL@{}}
+\multicolumn{2}{@{}l}{\textbf{\color{accent}Analysis}} \\
+\midrule
+Values & latest value of every country and factor, at most 3 years older than 2018 \\
+Main result & correlation of every factor with the total score (Pearson) \\
+Checks & correlation by ranks; all countries, any year; the report's selection \\
+Software & R 4.3.3 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par}
+
+\head{Results}
+
+\vspace{3pt}{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}[t]{@{}lrrrr@{}}
+\textbf{\color{accent}Factor} & \textbf{\color{accent}Ten highest} & \textbf{\color{accent}Germany} & \textbf{\color{accent}Ten lowest} & \textbf{\color{accent}Correlation with the score} \\
+\midrule
+GDP per person & 51,400 dollars & 45,700 dollars & 2,000 dollars & 0.76 (0.69 to 0.82) \\
+Healthy life expectancy & 73 years & 72 years & 55 years & 0.76 (0.68 to 0.82) \\
+Social support & 94\,\% & 92\,\% & 58\,\% & 0.73 (0.65 to 0.80) \\
+Freedom to make life choices & 93\,\% & 88\,\% & 64\,\% & 0.56 (0.44 to 0.66) \\
+Positive feelings & 82\,\% & 78\,\% & 59\,\% & 0.48 (0.35 to 0.59) \\
+Generosity & 0.07 & 0.03 & 0.04 & 0.00 ($-$0.16 to 0.16) \\
+Perceived corruption & 34\,\% & 50\,\% & 71\,\% & $-$0.38 ($-$0.51 to $-$0.24) \\
+Negative feelings & 19\,\% & 24\,\% & 40\,\% & $-$0.50 ($-$0.61 to $-$0.37) \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+Averages of the ten countries with the highest and the ten with the lowest scores; countries without a value are left out. The GDP is averaged on the logarithmic scale, so that one very rich country does not count too much. Generosity: above 0 means more than expected for a country with this GDP. Each correlation uses 148 to 155 countries.\par}
+
+\begin{center}\includegraphics[width=0.8\linewidth]{../figures/correlations.png}\\[-1pt]{\footnotesize Correlation of every factor with the total score, with 95\,\% intervals. Blue: zero is not in the interval.}\end{center}
+
+\head{Findings}
+
+{\small\textbf{\color{accent}Most and least satisfied.} Highest: Finland (7.86), Denmark (7.65) and Switzerland (7.51). Lowest: Afghanistan (2.69), South Sudan (2.82, 2017) and Yemen (3.06). Germany is number 15 of 156 with 7.12.\par}\vspace{2pt}
+{\small\textbf{\color{accent}In happier countries, people are richer, live longer in good health and have more support.} These three correlations are the strongest (0.76, 0.76 and 0.73). Freedom (0.56) and positive feelings (0.48) follow.\par}\vspace{2pt}
+{\small\textbf{\color{accent}Two factors need care.} Generosity shows no relation, but the authors already took the influence of the GDP out of it. Corruption has $-$0.38, but only $-$0.20 by ranks: a few countries with little corruption make the difference.\par}\vspace{2pt}
+{\small\textbf{\color{accent}The factors belong together.} GDP and healthy life expectancy have a correlation of 0.85 with each other. So the data do not say which factor matters, and they do not show causes.\par}\vspace{2pt}
+{\small\textbf{\color{accent}The choice of the countries does not matter much.} With the latest values of any year, all 165 countries are in, and no correlation changes by more than 0.03.\par}\vspace{2pt}
+
+\newpage
+
+{\LARGE\bfseries\color{accent} Three Countries, Fourteen Years and the First Report}\par\vspace{2pt}
+{\small Germany, China and Hong Kong; richer and happier over time; what was corrected; what the data cannot say}\par
+
+\head{Germany, China and Hong Kong}
+
+{\small Germany has the highest score of the three (7.12), before Hong Kong (5.36, 2017) and China (5.13). Hong Kong is richer than Germany, and people live longer in good health there. In freedom to make life choices, China has the highest latest value (90\,\%; Germany 88\,\%, Hong Kong 83\,\%). But this value changes a lot: in Germany, it was between 77\,\% and 91\,\% since 2005.\par}
+
+\begin{center}\includegraphics[width=0.56\linewidth]{../figures/places.png}\\[-1pt]{\footnotesize Place among all countries. For corruption and negative feelings, a low place is good.}\end{center}
+
+\head{Does a country get happier when it gets richer?}
+
+{\small Not always. India got much richer, but its score fell from 5.35 (2006) to 3.82 (2018); the correlation over the years is $-$0.94. In 45 of 131 countries with at least 8 years of data, this correlation is negative; India has the lowest. So ``richer is happier'' is true between countries, but not for every country over time.\par}
+
+\begin{center}\includegraphics[width=0.62\linewidth]{../figures/years.png}\\[-1pt]{\footnotesize Total score and GDP per person (logarithm) over the years.}\end{center}
+
+\head{Unequal incomes and missing values}
+
+{\small\textbf{\color{accent}Countries with more equal incomes have higher scores:} correlation $-$0.33 ($-$0.47 to $-$0.17) with the Gini index, 139 countries. The index goes from Azerbaijan (0.211) to Botswana (0.626); Germany has 0.306. It is the World Bank's average of 2000 to 2016, because there is no value for 2018. An index from incomes named in the survey gives $-$0.40.\par}\vspace{2pt}
+{\small\textbf{\color{accent}Values are not missing by chance.} 8 of 156 countries have no recent value for corruption, among them China: in several countries, these questions were not asked. A missing value is replaced only by an older value of the same country, which is typically closer to the truth than the average of the others (notebook).\par}\vspace{2pt}
+
+\head{What changed since the first report}
+
+{\small\textbf{\color{accent}Wrong figures.} ``Life.Ladder and Log.GDP of India'' showed ants on sandwiches, from the next course project; the curve of Finland and Germany was called ``India''.\par}\vspace{2pt}
+{\small\textbf{\color{accent}Missing parts.} Only two of the eight factors were analysed, GDP and freedom. The text allowed values that are up to three years old, but the code took any year.\par}\vspace{2pt}
+{\small\textbf{\color{accent}Statements without support.} China was called ``far behind'' in freedom, GDP and freedom were read as the quality of Asian food and as causes of the score, and shares of countries as shares of the world's population.\par}\vspace{2pt}
+{\small\textbf{\color{accent}Wrong formula.} The printed formula was not that of the Gini index of incomes. The values were right.\par}\vspace{2pt}
+{\small\textbf{\color{accent}The report's correlations are reproduced:} 0.753 (GDP) and 0.506 (freedom), 151 countries.\par}\vspace{2pt}
+
+\head{Limits}
+
+{\small Averages of countries, not of people: India counts as much as Malta. About 1,000 people per country and year, so small differences can be chance. The GDP of 2018 is a forecast, and the healthy life expectancy after 2016 is extrapolated. The data end in 2018.\par}
+
+\head{Sources}
+
+{\small J. F. Helliwell, H. Huang, S. Wang (2019), Statistical Appendix 1 for Chapter 2 of World Happiness Report 2019 (data and definitions). Task and data file: Case Studies I, TU Dortmund, summer 2024.\par}
+
+\end{document}
